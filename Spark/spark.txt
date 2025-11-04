@@ -1,0 +1,3286 @@
+--------------------------------------------------
+
+Apache Spark™ is a unified analytics engine for large-scale data processing. 
+
+-------------------------------------------------
+
+Spark-1.x ===> Scala-2.10+ ==> Java-1.7+
+Spark-2.x ===> Scala-2.11+ ==> Java-1.8+
+
+
+--------------------------------------------------
+Spark supports 4 programing languages (Java, Scala, Python, R)
+
+Spark Installations:
+1. Local Mode
+2. Pseudo Mode
+3. Cluster Mode
+
+
+Spark Command Line Support
+--------------------------------------------------
+Spark with Scala  		==> 	spark-shell
+
+Spark with Python		==> 	pyspark
+
+Spark with R			==> 	SparkR
+
+--------------------------------------------------
+
+Spark context Web UI available at http://192.168.0.100:4040
+Spark context available as 'sc' (master = local[*], app id = local-1548575634852).
+Spark session available as 'spark'.
+Welcome to
+      ____              __
+     / __/__  ___ _____/ /__
+    _\ \/ _ \/ _ `/ __/  '_/
+   /___/ .__/\_,_/_/ /_/\_\   version 2.1.1
+      /_/
+         
+Using Scala version 2.11.8 (OpenJDK 64-Bit Server VM, Java 1.8.0_191)
+Type in expressions to have them evaluated.
+Type :help for more information.
+
+scala> 
+
+
+
+--------------------------------------------------
+
+Spark-1.x:
+----------------------
+Spark context available as 'sc' 
+SQL Context available as 'sqlContext'
+
+
+Spark-2.x:
+----------------------
+Spark context available as 'sc' 
+Spark session available as 'spark'
+
+--------------------------------------------------
+
+`Spark context`  --> it is an entry point for any spark operations
+`SQL Context`  --> it is an entry point for spark sql operations
+
+`Spark session`  --> it is an entry point for any spark operations
+
+--------------------------------------------------
+
+RDD ==> Resilient Distributed Datasets
+
+
+RDD functionality:
+--------------------------------------------------
+1. Immutable
+	-> Partition
+	-> Replication
+2. Lazy Evaluation
+3. Cacheable
+4. Type Infer
+
+
+RDD operations
+--------------------------------------------------
+1. Transformations
+<input is a RDD> ===> <output is a RDD>
+
+2. Actions
+<input is a RDD> ===> <output is a Result>
+
+
+
+How to create a RDD?
+--------------------------------------------------
+we can create RDD 2 ways
+
+1. from collections (List, Seq, Set, Map, ....)
+
+val rdd = sc.parallelize(<collection>, <no_of_partitions>)
+
+
+2. from datasets (text, csv, tsv, tables, ....)
+
+val rdd = sc.textFile(<file_path>, <no_of_partitions>)
+
+
+
+How to know no.of partitions in RDD?
+--------------------------------------------------
+val no_of_partitions = rdd.getNumPartitions
+
+(or)
+
+val no_of_partitions = rdd.partitions.length
+
+
+--------------------------------------------------
+RDD examples
+--------------------------------------------------
+
+val list = List(1,2,3,4,5,6)
+val rdd = sc.parallelize(list)
+
+val no_of_partitions = rdd.getNumPartitions
+
+val no_of_partitions = rdd.partitions.length
+
+val rdd = sc.parallelize(list, 2)
+
+val no_of_partitions = rdd.partitions.length
+
+--------------------------------------------------
+
+
+scala> val list = List(1,2,3,4,5,6)
+list: List[Int] = List(1, 2, 3, 4, 5, 6)
+
+scala> val rdd = sc.parallelize(list)
+rdd: org.apache.spark.rdd.RDD[Int] = ParallelCollectionRDD[0] at parallelize at <console>:26
+
+scala> val no_of_partitions = rdd.getNumPartitions
+no_of_partitions: Int = 4
+
+scala> val no_of_partitions = rdd.partitions.length
+no_of_partitions: Int = 4
+d
+
+
+--------------------------------------------------
+
+
+scala> val rdd = sc.parallelize(list, 2)
+rdd: org.apache.spark.rdd.RDD[Int] = ParallelCollectionRDD[1] at parallelize at <console>:26
+
+scala> val no_of_partitions = rdd.partitions.length
+no_of_partitions: Int = 2
+
+
+
+--------------------------------------------------
+Note: 
+--------
+1. RDD transformations are Lazy
+2. When we trigger an Action then only Transformations are going to execute
+3. `collect` will collect the data from all the partitions to single node, it will create out of memory issues when data is too large.
+4. don't use collect on large scale data, use `saveAs` operations
+
+
+val rdd = sc.parallelize(list, 2)
+rdd.collect()
+
+
+--------------------------------------------------
+
+scala> val rdd = sc.parallelize(list, 2)
+rdd: org.apache.spark.rdd.RDD[Int] = ParallelCollectionRDD[2] at parallelize at <console>:26
+
+scala> rdd.collect()
+res0: Array[Int] = Array(1, 2, 3, 4, 5, 6)
+
+
+--------------------------------------------------
+
+val rdd = sc.parallelize(list, 2)
+rdd.glom()
+rdd.glom().collect()
+
+--------------------------------------------------
+
+scala> rdd.glom()
+res1: org.apache.spark.rdd.RDD[Array[Int]] = MapPartitionsRDD[3] at glom at <console>:29
+
+scala> rdd.glom().collect()
+res2: Array[Array[Int]] = Array(Array(1, 2, 3), Array(4, 5, 6))
+
+
+
+
+--------------------------------------------------
+
+val rdd = sc.parallelize(list, 3)
+rdd.glom()
+rdd.glom().collect()
+
+
+--------------------------------------------------
+
+scala> val rdd = sc.parallelize(list, 3)
+rdd: org.apache.spark.rdd.RDD[Int] = ParallelCollectionRDD[5] at parallelize at <console>:26
+
+scala> rdd.glom()
+res3: org.apache.spark.rdd.RDD[Array[Int]] = MapPartitionsRDD[6] at glom at <console>:29
+
+scala> rdd.glom().collect()
+res4: Array[Array[Int]] = Array(Array(1, 2), Array(3, 4), Array(5, 6))
+
+
+
+
+
+--------------------------------------------------
+
+val rdd = sc.parallelize(list, 4)
+rdd.glom()
+rdd.glom().collect()
+
+
+--------------------------------------------------
+
+scala> val rdd = sc.parallelize(list, 4)
+rdd: org.apache.spark.rdd.RDD[Int] = ParallelCollectionRDD[8] at parallelize at <console>:26
+
+scala> rdd.glom()
+res5: org.apache.spark.rdd.RDD[Array[Int]] = MapPartitionsRDD[9] at glom at <console>:29
+
+scala> rdd.glom().collect()
+res6: Array[Array[Int]] = Array(Array(1), Array(2, 3), Array(4), Array(5, 6))
+
+
+--------------------------------------------------
+Difference between map & flatMap ?
+--------------------------------------------------
+map --> it is one to one / zero operation
+
+flatMap --> it is one to many / zero operation
+
+
+val rdd = sc.parallelize(list, 2)
+rdd.collect()
+
+rdd.map(x => x + 1)
+rdd.map(x => x + 1).collect()
+
+rdd.filter(x => x % 2 == 1)
+rdd.filter(x => x % 2 == 1).collect()
+rdd.filter(_ % 2 == 1).collect()
+
+--------------------------------------------------
+
+
+scala> val rdd = sc.parallelize(list, 2)
+rdd: org.apache.spark.rdd.RDD[Int] = ParallelCollectionRDD[11] at parallelize at <console>:26
+
+scala> rdd.collect()
+res7: Array[Int] = Array(1, 2, 3, 4, 5, 6)
+
+scala> rdd.map(x => x + 1)
+res8: org.apache.spark.rdd.RDD[Int] = MapPartitionsRDD[12] at map at <console>:29
+
+scala> rdd.map(x => x + 1).collect()
+res9: Array[Int] = Array(2, 3, 4, 5, 6, 7)
+
+
+
+--------------------------------------------------
+
+scala> rdd.filter(x => x % 2 == 1)
+res10: org.apache.spark.rdd.RDD[Int] = MapPartitionsRDD[14] at filter at <console>:29
+
+scala> rdd.filter(x => x % 2 == 1).collect()
+res11: Array[Int] = Array(1, 3, 5)
+
+scala> rdd.filter(_ % 2 == 1).collect()
+res12: Array[Int] = Array(1, 3, 5)
+
+
+
+
+
+
+--------------------------------------------------
+Difference between map & flatMap ?
+--------------------------------------------------
+map --> it is one to one / zero operation
+
+flatMap --> it is one to many / zero operation
+
+--------------------------------------------------
+
+val names = List("kalyan", "anil", "raj", "venkat")
+val rdd = sc.makeRDD(names, 1)
+
+rdd.map(name => name.split(""))
+rdd.map(name => name.split("")).collect()
+
+
+rdd.flatMap(name => name.split(""))
+rdd.flatMap(name => name.split("")).collect()
+
+--------------------------------------------------
+
+scala> val names = List("kalyan", "anil", "raj", "venkat")
+names: List[String] = List(kalyan, anil, raj, venkat)
+
+scala> val rdd = sc.makeRDD(names, 1)
+rdd: org.apache.spark.rdd.RDD[String] = ParallelCollectionRDD[17] at makeRDD at <console>:26
+
+scala> rdd.collect()
+res13: Array[String] = Array(kalyan, anil, raj, venkat)
+
+scala> rdd.collect().foreach(println)
+kalyan
+anil
+raj
+venkat
+
+
+
+--------------------------------------------------
+
+scala> rdd.map(name => name.split(""))
+res15: org.apache.spark.rdd.RDD[Array[String]] = MapPartitionsRDD[18] at map at <console>:29
+
+scala> rdd.map(name => name.split("")).collect()
+res16: Array[Array[String]] = Array(Array(k, a, l, y, a, n), Array(a, n, i, l), Array(r, a, j), Array(v, e, n, k, a, t))
+
+scala> rdd.flatMap(name => name.split(""))
+res17: org.apache.spark.rdd.RDD[String] = MapPartitionsRDD[20] at flatMap at <console>:29
+
+scala> rdd.flatMap(name => name.split("")).collect()
+res18: Array[String] = Array(k, a, l, y, a, n, a, n, i, l, r, a, j, v, e, n, k, a, t)
+
+
+
+
+--------------------------------------------------
+
+
+scala> rdd.map(name => name.split(""))
+res15: org.apache.spark.rdd.RDD[Array[String]] = MapPartitionsRDD[18] at map at <console>:29
+
+scala> rdd.map(name => name.split("")).collect()
+res16: Array[Array[String]] = Array(Array(k, a, l, y, a, n), Array(a, n, i, l), Array(r, a, j), Array(v, e, n, k, a, t))
+
+scala> rdd.flatMap(name => name.split(""))
+res17: org.apache.spark.rdd.RDD[String] = MapPartitionsRDD[20] at flatMap at <console>:29
+
+scala> rdd.flatMap(name => name.split("")).collect()
+res18: Array[String] = Array(k, a, l, y, a, n, a, n, i, l, r, a, j, v, e, n, k, a, t)
+
+
+
+
+--------------------------------------------------
+
+
+--------------------------------------------------
+
+val lines = List("I am going", "to hyd", "I am learning", "hadoop course")
+val rdd = sc.makeRDD(lines, 1)
+
+rdd.map(line => line.split(" "))
+rdd.map(line => line.split(" ")).collect()
+
+
+rdd.flatMap(line => line.split(" "))
+rdd.flatMap(line => line.split(" ")).collect()
+
+
+
+--------------------------------------------------
+
+
+scala> val lines = List("I am going", "to hyd", "I am learning", "hadoop course")
+lines: List[String] = List(I am going, to hyd, I am learning, hadoop course)
+
+scala> val rdd = sc.makeRDD(lines, 1)
+rdd: org.apache.spark.rdd.RDD[String] = ParallelCollectionRDD[22] at makeRDD at <console>:26
+
+scala> rdd.map(line => line.split(" ")).collect()
+res19: Array[Array[String]] = Array(Array(I, am, going), Array(to, hyd), Array(I, am, learning), Array(hadoop, course))
+
+scala> rdd.flatMap(line => line.split(" ")).collect()
+res20: Array[String] = Array(I, am, going, to, hyd, I, am, learning, hadoop, course)
+
+
+
+--------------------------------------------------
+how to create a RDD from datasets
+--------------------------------------------------
+
+val rdd = sc.textFile(<file_path> , < no_of_partitions>)
+
+
+val input = "file:///home/orienit/work/input/demoinput"
+val rdd = sc.textFile(input, 1)
+rdd.collect()
+rdd.collect().foreach(println)
+
+
+--------------------------------------------------
+
+
+scala> val input = "file:///home/orienit/work/input/demoinput"
+input: String = file:///home/orienit/work/input/demoinput
+
+scala> val rdd = sc.textFile(input, 1)
+rdd: org.apache.spark.rdd.RDD[String] = file:///home/orienit/work/input/demoinput MapPartitionsRDD[26] at textFile at <console>:26
+
+scala> rdd.collect()
+res21: Array[String] = Array(I am going, to hyd, I am learning, hadoop course)
+
+scala> rdd.collect().foreach(println)
+I am going
+to hyd
+I am learning
+hadoop course
+
+
+
+
+--------------------------------------------------
+Word Count using Spark with Scala
+--------------------------------------------------
+
+val input = "file:///home/orienit/work/input/demoinput"
+val output = "file:///home/orienit/work/output/wc-op-1"
+
+val rdd = sc.textFile(input, 1)
+
+val words = rdd.flatMap(line => line.split(" "))
+val tuples = words.map(word => (word,1))
+val wordcount = tuples.reduceByKey((a,b) => a + b)
+val sorted = wordcount.sortByKey()
+
+sorted.saveAsTextFile(output)
+
+--------------------------------------------------
+
+
+
+scala> val input = "file:///home/orienit/work/input/demoinput"
+input: String = file:///home/orienit/work/input/demoinput
+
+scala> val output = "file:///home/orienit/work/output/wc-op-1"
+output: String = file:///home/orienit/work/output/wc-op-1
+
+scala> val rdd = sc.textFile(input, 1)
+rdd: org.apache.spark.rdd.RDD[String] = file:///home/orienit/work/input/demoinput MapPartitionsRDD[30] at textFile at <console>:26
+
+scala> rdd.collect()
+res23: Array[String] = Array(I am going, to hyd, I am learning, hadoop course)
+
+scala> val words = rdd.flatMap(line => line.split(" "))
+words: org.apache.spark.rdd.RDD[String] = MapPartitionsRDD[31] at flatMap at <console>:28
+
+scala> words.collect()
+res24: Array[String] = Array(I, am, going, to, hyd, I, am, learning, hadoop, course)
+
+scala> val tuples = words.map(word => (word,1))
+tuples: org.apache.spark.rdd.RDD[(String, Int)] = MapPartitionsRDD[32] at map at <console>:30
+
+scala> tuples.collect()
+res25: Array[(String, Int)] = Array((I,1), (am,1), (going,1), (to,1), (hyd,1), (I,1), (am,1), (learning,1), (hadoop,1), (course,1))
+
+scala> val wordcount = tuples.reduceByKey((a,b) => a + b)
+wordcount: org.apache.spark.rdd.RDD[(String, Int)] = ShuffledRDD[33] at reduceByKey at <console>:32
+
+scala> wordcount.collect()
+res26: Array[(String, Int)] = Array((learning,1), (hadoop,1), (am,2), (hyd,1), (I,2), (to,1), (going,1), (course,1))
+
+scala> val sorted = wordcount.sortByKey()
+sorted: org.apache.spark.rdd.RDD[(String, Int)] = ShuffledRDD[34] at sortByKey at <console>:34
+
+scala> sorted.collect()
+res27: Array[(String, Int)] = Array((I,2), (am,2), (course,1), (going,1), (hadoop,1), (hyd,1), (learning,1), (to,1))
+
+
+
+--------------------------------------------------
+
+
+--------------------------------------------------
+Word Count using Spark with Scala
+--------------------------------------------------
+
+val input = "file:///home/orienit/work/input/demoinput"
+val output = "file:///home/orienit/work/output/wc-op-1"
+
+val rdd = sc.textFile(input, 1)
+
+val words = rdd.flatMap(line => line.split(" "))
+val tuples = words.map(word => (word,1))
+val wordcount = tuples.reduceByKey((a,b) => a + b)
+val sorted = wordcount.sortByKey()
+
+sorted.saveAsTextFile(output)
+
+
+(OR)
+
+
+val input = "file:///home/orienit/work/input/demoinput"
+val output = "file:///home/orienit/work/output/wc-op-1"
+
+val rdd = sc.textFile(input, 1)
+
+val sorted = rdd.flatMap(line => line.split(" ")).map(word => (word,1)).reduceByKey((a,b) => a + b).sortByKey()
+
+sorted.saveAsTextFile(output)
+
+(OR)
+
+val input = "file:///home/orienit/work/input/demoinput"
+val output = "file:///home/orienit/work/output/wc-op-1"
+
+val rdd = sc.textFile(input, 1)
+
+val sorted = rdd.flatMap(_.split(" ")).map((_,1)).reduceByKey(_ + _).sortByKey()
+
+sorted.saveAsTextFile(output)
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+--------------------------------------------------
+Word Count using Spark with Scala
+--------------------------------------------------
+
+val input = "file:///home/orienit/work/input/demoinput"
+val output = "file:///home/orienit/work/output/wc-op-1"
+
+val rdd = sc.textFile(input, 1)
+
+val words = rdd.flatMap(line => line.split(" "))
+val tuples = words.map(word => (word,1))
+val wordcount = tuples.reduceByKey((a,b) => a + b)
+val sorted = wordcount.sortByKey()
+
+sorted.saveAsTextFile(output)
+
+
+--------------------------------------------------
+Word Count using Spark with Python
+--------------------------------------------------
+
+input = "file:///home/orienit/work/input/demoinput"
+output = "file:///home/orienit/work/output/wc-op-2"
+
+rdd = sc.textFile(input, 1)
+
+words = rdd.flatMap(lambda line : line.split(" "))
+tuples = words.map(lambda word : (word,1))
+wordcount = tuples.reduceByKey(lambda a,b : a + b)
+sorted = wordcount.sortByKey()
+
+sorted.saveAsTextFile(output)
+
+
+--------------------------------------------------
+
+>>> input = "file:///home/orienit/work/input/demoinput"
+>>> output = "file:///home/orienit/work/output/wc-op-2"
+>>> rdd = sc.textFile(input, 1)
+>>> words = rdd.flatMap(lambda line : line.split(" "))
+>>> tuples = words.map(lambda word : (word,1))
+>>> wordcount = tuples.reduceByKey(lambda a,b : a + b)
+>>> sorted = wordcount.sortByKey()
+>>> sorted.saveAsTextFile(output)
+>>> 
+
+
+
+
+--------------------------------------------------
+Grep job using Spark with Scala
+--------------------------------------------------
+
+val input = "file:///home/orienit/work/input/demoinput"
+val output = "file:///home/orienit/work/output/grep-op-1"
+
+val rdd = sc.textFile(input, 1)
+
+val grep = rdd.filter(line => line.contains("am"))
+
+grep.saveAsTextFile(output)
+
+
+
+--------------------------------------------------
+
+scala> val input = "file:///home/orienit/work/input/demoinput"
+input: String = file:///home/orienit/work/input/demoinput
+
+scala> val output = "file:///home/orienit/work/output/grep-op-1"
+output: String = file:///home/orienit/work/output/grep-op-1
+
+scala> val rdd = sc.textFile(input, 1)
+rdd: org.apache.spark.rdd.RDD[String] = file:///home/orienit/work/input/demoinput MapPartitionsRDD[1] at textFile at <console>:26
+
+scala> val grep = rdd.filter(line => line.contains("am"))
+grep: org.apache.spark.rdd.RDD[String] = MapPartitionsRDD[2] at filter at <console>:28
+
+scala> grep.saveAsTextFile(output)
+
+scala> 
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+Spark SQL
+--------------------------------------------------
+DataFrame is equallent to table in RDBMS
+
+DataFrame <===> DataSet[Row]
+
+--------------------------------------------------
+DataFrame supports 2 ways to execute the Queries
+--------------------------------------------------
+1. DSL approach (Domain Specific Language)
+2. SQL approach (Structure Query Language)
+
+
+
+--------------------------------------------------
+Examples on DataFrame
+--------------------------------------------------
+
+// read the data
+val df = spark.read.______
+
+
+// write the data
+df.write._____
+
+--------------------------------------------------
+Sample input file content
+--------------------------------------------------
+{"name":"anil","id":1,"course":"spark","year":2016}
+{"name":"anvith","id":5,"course":"hadoop","year":2015}
+{"name":"dev","id":6,"course":"hadoop","year":2015}
+{"name":"raj","id":3,"course":"spark","year":2016}
+{"name":"sunil","id":4,"course":"hadoop","year":2015}
+{"name":"venkat","id":2,"course":"spark","year":2016}
+
+--------------------------------------------------
+
+val file = "file:///home/orienit/work/input/student.json"
+val df = spark.read.json(file)
+df.printSchema
+
+df.collect()
+df.show()
+--------------------------------------------------
+
+scala> val file = "file:///home/orienit/work/input/student.json"
+file: String = file:///home/orienit/work/input/student.json
+
+scala> val df = spark.read.json(file)
+df: org.apache.spark.sql.DataFrame = [course: string, id: bigint ... 2 more fields]
+
+scala> df.printSchema
+root
+ |-- course: string (nullable = true)
+ |-- id: long (nullable = true)
+ |-- name: string (nullable = true)
+ |-- year: long (nullable = true)
+
+
+scala> df.collect()
+res2: Array[org.apache.spark.sql.Row] = Array([spark,1,anil,2016], [hadoop,5,anvith,2015], [hadoop,6,dev,2015], [spark,3,raj,2016], [hadoop,4,sunil,2015], [spark,2,venkat,2016])
+
+scala> df.collect().foreach(println)
+[spark,1,anil,2016]
+[hadoop,5,anvith,2015]
+[hadoop,6,dev,2015]
+[spark,3,raj,2016]
+[hadoop,4,sunil,2015]
+[spark,2,venkat,2016]
+
+scala> df.show()
++------+---+------+----+
+|course| id|  name|year|
++------+---+------+----+
+| spark|  1|  anil|2016|
+|hadoop|  5|anvith|2015|
+|hadoop|  6|   dev|2015|
+| spark|  3|   raj|2016|
+|hadoop|  4| sunil|2015|
+| spark|  2|venkat|2016|
++------+---+------+----+
+
+
+--------------------------------------------------
+Spalk SQL DSL commands
+--------------------------------------------------
+
+// select * from student;
+df.show()
+
+
+// select name, id from student;
+df.select("name", "id").show()
+df.select('name, 'id).show()
+
+--------------------------------------------------
+
+scala> df.select("name", "id").show()
++------+---+
+|  name| id|
++------+---+
+|  anil|  1|
+|anvith|  5|
+|   dev|  6|
+|   raj|  3|
+| sunil|  4|
+|venkat|  2|
++------+---+
+
+
+scala> df.select('name, 'id).show()
++------+---+
+|  name| id|
++------+---+
+|  anil|  1|
+|anvith|  5|
+|   dev|  6|
+|   raj|  3|
+| sunil|  4|
+|venkat|  2|
++------+---+
+
+
+
+
+--------------------------------------------------
+// select name, id from student where id > 3;
+df.select('name, 'id).where('id > 3).show()
+
+
+// select name, id from student where id > 3 and id < 5;
+df.select('name, 'id).where('id > 3 and 'id < 5).show()
+
+
+--------------------------------------------------
+
+
+scala> df.select('name, 'id).where('id > 3).show()
++------+---+
+|  name| id|
++------+---+
+|anvith|  5|
+|   dev|  6|
+| sunil|  4|
++------+---+
+
+
+scala> df.select('name, 'id).where('id > 3 and 'id < 5).show()
++-----+---+
+| name| id|
++-----+---+
+|sunil|  4|
++-----+---+
+
+
+
+
+--------------------------------------------------
+Spalk SQL SQL commands
+--------------------------------------------------
+
+df.registerTempTable(<table_name>)
+
+
+--------------------------------------------------
+
+df.registerTempTable("student")
+
+spark.sql("select * from student").show()
+
+--------------------------------------------------
+
+scala> df.registerTempTable("student")
+warning: there was one deprecation warning; re-run with -deprecation for details
+
+scala> spark.sql("select * from student").show()
++------+---+------+----+
+|course| id|  name|year|
++------+---+------+----+
+| spark|  1|  anil|2016|
+|hadoop|  5|anvith|2015|
+|hadoop|  6|   dev|2015|
+| spark|  3|   raj|2016|
+|hadoop|  4| sunil|2015|
+| spark|  2|venkat|2016|
++------+---+------+----+
+
+
+scala> spark.sql("select name, id from student").show()
++------+---+
+|  name| id|
++------+---+
+|  anil|  1|
+|anvith|  5|
+|   dev|  6|
+|   raj|  3|
+| sunil|  4|
+|venkat|  2|
++------+---+
+
+
+scala> spark.sql("select name, id from student where id > 3").show()
++------+---+
+|  name| id|
++------+---+
+|anvith|  5|
+|   dev|  6|
+| sunil|  4|
++------+---+
+
+
+scala> spark.sql("select name, id from student where id > 3 and id < 5").show()
++-----+---+
+| name| id|
++-----+---+
+|sunil|  4|
++-----+---+
+
+
+
+
+--------------------------------------------------
+
+
+
+scala> spark.read.
+csv      jdbc   load     options   parquet   table   textFile   
+format   json   option   orc       schema    text               
+
+scala> df.write.
+bucketBy   insertInto   mode      orc           save          text   
+csv        jdbc         option    parquet       saveAsTable          
+format     json         options   partitionBy   sortBy               
+
+
+
+--------------------------------------------------
+
+
+val df = spark.read.json("file:///home/orienit/work/input/student.json")
+
+df.write.json("file:///home/orienit/work/output/student_json")
+
+df.write.csv("file:///home/orienit/work/output/student_csv")
+
+df.write.option("header", "true").csv("file:///home/orienit/work/output/student_csv_1")
+
+df.write.parquet("file:///home/orienit/work/output/student_parquet")
+
+df.write.orc("file:///home/orienit/work/output/student_orc")
+
+df.write.option("delimiter", "\t").csv("file:///home/orienit/work/output/student_tsv")
+
+df.write.option("header", "true").option("delimiter", "\t").csv("file:///home/orienit/work/output/student_tsv_1")
+
+--------------------------------------------------
+
+val df = spark.read.json("file:///home/orienit/work/output/student_json")
+
+val df = spark.read.csv("file:///home/orienit/work/output/student_csv")
+
+val df = spark.read.option("header", "true").csv("file:///home/orienit/work/output/student_csv_1")
+
+val df = spark.read.parquet("file:///home/orienit/work/output/student_parquet")
+
+val df = spark.read.orc("file:///home/orienit/work/output/student_orc")
+
+val df = spark.read.option("delimiter", "\t").csv("file:///home/orienit/work/output/student_tsv")
+
+val df = spark.read.option("header", "true").option("delimiter", "\t").csv("file:///home/orienit/work/output/student_tsv_1")
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+Integrate Spark with Hive (one time activity)
+--------------------------------------------------
+1. Copy `hive-site.xml` file from `$HIVE_HOME/conf` folder to `$SPARK_HOME/conf`
+
+2. Copy `mysql-connector-***.jar` file from `$HIVE_HOME/lib` folder to `$SPARK_HOME/jars`
+
+3. Restart the Spark
+
+--------------------------------------------------
+
+scala> spark.sql("show databases").show()
++------------+
+|databaseName|
++------------+
+|     default|
++------------+
+
+
+scala> spark.sql("create database kalyan").show()
+19/01/27 15:46:47 WARN ObjectStore: Failed to get database kalyan, returning NoSuchObjectException
+++
+||
+++
+++
+
+
+scala> spark.sql("show databases").show()
++------------+
+|databaseName|
++------------+
+|     default|
+|      kalyan|
++------------+
+
+
+
+
+
+
+--------------------------------------------------
+
+
+val df = spark.read.json("file:///home/orienit/work/output/student_json")
+df.show()
+
+df.write.saveAsTable("kalyan.student")
+
+spark.sql("select * from kalyan.student").show()
+
+
+--------------------------------------------------
+
+scala> val df = spark.read.json("file:///home/orienit/work/output/student_json") 
+df: org.apache.spark.sql.DataFrame = [course: string, id: bigint ... 2 more fields]
+
+scala> df.show()
++------+---+------+----+
+|course| id|  name|year|
++------+---+------+----+
+| spark|  1|  anil|2016|
+|hadoop|  5|anvith|2015|
+|hadoop|  6|   dev|2015|
+| spark|  3|   raj|2016|
+|hadoop|  4| sunil|2015|
+| spark|  2|venkat|2016|
++------+---+------+----+
+
+
+
+
+--------------------------------------------------
+
+mysql> create database kalyan;
+Query OK, 1 row affected (0.00 sec)
+
+mysql> use kalyan;
+Database changed
+mysql> show tables;
+Empty set (0.00 sec)
+
+
+--------------------------------------------------
+Database information:
+----------------------
+1. Connection URL
+2. Username and Password
+3. Driver classname
+4. Client Jar
+
+--------------------------------------------------
+val prop = new java.util.Properties
+prop.setProperty("driver", "com.mysql.jdbc.Driver")
+prop.setProperty("user", "root")
+prop.setProperty("password", "hadoop")
+
+df.write.jdbc("jdbc:mysql://localhost:3306/kalyan", "student", prop)
+
+val df = spark.read.jdbc("jdbc:mysql://localhost:3306/kalyan", "student", prop)
+
+--------------------------------------------------
+
+
+scala> val prop = new java.util.Properties
+prop: java.util.Properties = {}
+
+scala> prop.setProperty("driver", "com.mysql.jdbc.Driver")
+res9: Object = null
+
+scala> prop.setProperty("user", "root")
+res10: Object = null
+
+scala> prop.setProperty("password", "hadoop")
+res11: Object = null
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+
+
+

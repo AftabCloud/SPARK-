@@ -1,0 +1,30 @@
+
+scala> rdd.
+++             countApproxDistinct     getCheckpointFile   mapPartitions            productArity       sparkContext    toLocalIterator   
+aggregate      countAsync              getNumPartitions    mapPartitionsWithIndex   productElement     stats           toString          
+cache          countByValue            getStorageLevel     max                      productIterator    stdev           top               
+canEqual       countByValueApprox      glom                mean                     productPrefix      subtract        treeAggregate     
+cartesian      dependencies            groupBy             meanApprox               randomSplit        sum             treeReduce        
+checkpoint     distinct                histogram           min                      reduce             sumApprox       union             
+coalesce       filter                  id                  name                     repartition        take            unpersist         
+collect        first                   intersection        partitioner              sample             takeAsync       variance          
+collectAsync   flatMap                 isCheckpointed      partitions               sampleStdev        takeOrdered     zip               
+compute        fold                    isEmpty             persist                  sampleVariance     takeSample      zipPartitions     
+context        foreach                 iterator            pipe                     saveAsObjectFile   toDF            zipWithIndex      
+copy           foreachAsync            keyBy               popStdev                 saveAsTextFile     toDS            zipWithUniqueId   
+count          foreachPartition        localCheckpoint     popVariance              setName            toDebugString                     
+countApprox    foreachPartitionAsync   map                 preferredLocations       sortBy             toJavaRDD                         
+
+
+
+---------------------------------------------------------------------------------------------------------------
+MAP:
+input 1 ----out 1 element----one to one operation:
+
+flatMap 1-----to many operations:
+
+
+
+
+
+

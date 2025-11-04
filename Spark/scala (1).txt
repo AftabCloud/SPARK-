@@ -1,0 +1,1190 @@
+--------------------------------------------------
+SCALA (Scalable Language)
+--------------------------------------------------
+It is Object Oriented + Funcational Oriented Programing Language
+
+Scala-2.10 	---> Java-1.7+
+Scala-2.11	---> Java-1.8+
+
+
+Compatability:
+------------------
+1. Source Code Compatability
+2. Binary Compatability
+
+
+`Scala` supports only `Source Code Compatability`, not the `Binary Compatability`
+
+`Java` supports only `Source Code Compatability` and `Binary Compatability`
+
+
+--------------------------------------------------
+
+Immutable: we can't change the value
+
+Mutable: we can change the value
+
+
+val  --> value --> it is used for Immutable
+
+var  --> variable --> it is used for Mutable
+
+--------------------------------------------------
+Java Syntax:
+--------------------------------------------------
+<data_type> <identifier> = <value / expression> ;
+
+
+--------------------------------------------------
+Scala Syntax:
+--------------------------------------------------
+val <identifier> : <data_type> = <value / expression>
+
+var <identifier> : <data_type> = <value / expression>
+
+--------------------------------------------------
+Examples
+--------------------------------------------------
+val name : String = "kalyan"
+
+val num : Int = 1000
+
+val bool: Boolean = true
+
+--------------------------------------------------
+
+orienit@test:~$ scala
+Welcome to Scala 2.11.8 (OpenJDK 64-Bit Server VM, Java 1.8.0_191).
+Type in expressions for evaluation. Or try :help.
+
+scala> 
+
+--------------------------------------------------
+REPL --> Read Evaluate Print Loop
+
+Scala supports `REPL`, this functionality already available in `R, Python, Groovy, Java-1.9+`
+
+--------------------------------------------------
+
+scala> val name : String = "kalyan"
+name: String = kalyan
+
+scala> name = 1000
+<console>:12: error: reassignment to val
+       name = 1000
+            ^
+
+scala> var name : String = "kalyan"
+name: String = kalyan
+
+scala> name = 1000
+<console>:12: error: type mismatch;
+ found   : Int(1000)
+ required: String
+       name = 1000
+              ^
+
+scala> name = "xyz"
+name: String = xyz
+
+
+
+
+
+--------------------------------------------------
+
+scala> val name : String = "xyz";
+name: String = xyz
+
+scala> val name : String = "xyz"
+name: String = xyz
+
+scala> val name : String = "xyz" val name : String = "sss"
+<console>:1: error: ';' expected but 'val' found.
+val name : String = "xyz" val name : String = "sss"
+                          ^
+
+scala> val name : String = "xyz" ; val name : String = "sss"
+<console>:11: error: name is already defined as value name
+       val name : String = "xyz" ; val name : String = "sss"
+                                       ^
+
+scala> val name : String = "xyz" ; val status : String = "sss"
+name: String = xyz
+status: String = sss
+
+scala> 
+
+
+
+--------------------------------------------------
+Type Infer:
+----------------------
+`Scala` automatically find the `data_type` based on `value / expression`
+
+--------------------------------------------------
+
+scala> val name = "kalyan"
+name: String = kalyan
+
+scala> val num = 100
+num: Int = 100
+
+scala> val num = 100f
+num: Float = 100.0
+
+scala> val num = 100d
+num: Double = 100.0
+
+scala> val num = 100l
+num: Long = 100
+
+scala> 
+
+
+
+--------------------------------------------------
+
+scala> val num : Int = 10
+num: Int = 10
+
+scala> val num : int = 10
+<console>:11: error: not found: type int
+       val num : int = 10
+                 ^
+
+
+
+
+--------------------------------------------------
+
+NOTE:
+----------
+1. In Scala everything is an Object
+2. Scala supports `Operator Overloading`
+
+
+
+--------------------------------------------------
+
+scala> val a = 10
+a: Int = 10
+
+scala> val b = 20
+b: Int = 20
+
+scala> val c = a + b
+c: Int = 30
+
+scala> val c = a.+(b)
+c: Int = 30
+
+
+scala> val c = a - b
+c: Int = -10
+
+scala> val c = a.-(b)
+c: Int = -10
+
+scala> val c = a * b
+c: Int = 200
+
+scala> val c = a.*(b)
+c: Int = 200
+
+
+scala> val c = a min b
+c: Int = 10
+
+scala> val c = a.min(b)
+c: Int = 10
+
+scala> val c = a max b
+c: Int = 20
+
+scala> val c = a.max(b)
+c: Int = 20
+
+
+--------------------------------------------------
+Syntax of if-else
+--------------------------------------------------
+if(cond){
+	body
+}
+
+if(cond){
+	body1
+} else {
+	body2
+}
+
+if(cond1){
+	body1
+} elseif(cond2) {
+	body2
+} elseif(cond3) {
+	body3
+} elseif(cond4) {
+	body4
+} else {
+	body5
+}
+
+--------------------------------------------------
+Arrays in Java
+--------------------------------------------------
+<data_type>[] <identifier> = {list of values};
+
+<data_type>[] <identifier> = new <data_type>[<size>];
+
+<identifier>[<index>] = <value>;
+
+--------------------------------------------------
+Arrays in Scala
+--------------------------------------------------
+val <identifier> : Array[<data_type>] = Array[<data_type>](list of values)
+
+val <identifier> : Array[<data_type>] = new Array[<data_type>](<size>)
+
+<identifier>(<index>) = <value>
+
+--------------------------------------------------
+Examples on Array
+--------------------------------------------------
+val nums : Array[Int] = Array[Int](1,2,3,4,5)
+
+(or)
+
+val nums : Array[Int] = new Array[Int](5)
+nums(0) = 1
+nums(1) = 2
+nums(2) = 3
+nums(3) = 4
+nums(4) = 5
+
+--------------------------------------------------
+
+scala> val nums : Array[Int] = Array[Int](1,2,3,4,5)
+nums: Array[Int] = Array(1, 2, 3, 4, 5)
+
+scala> val nums : Array[Int] = new Array[Int](5)
+nums: Array[Int] = Array(0, 0, 0, 0, 0)
+
+scala> nums(0) = 1
+
+scala> nums
+res1: Array[Int] = Array(1, 0, 0, 0, 0)
+
+scala> nums(1) = 2
+
+scala> nums(2) = 3
+
+scala> nums(3) = 4
+
+scala> nums(4) = 5
+
+scala> nums
+res6: Array[Int] = Array(1, 2, 3, 4, 5)
+
+scala> val nums : Array[Int] = Array[Int](1,2,3,4,5)
+nums: Array[Int] = Array(1, 2, 3, 4, 5)
+
+scala> val nums : Array[Int] = new Array[Int](5)
+nums: Array[Int] = Array(0, 0, 0, 0, 0)
+
+scala> nums(0) = 1
+
+scala> nums
+res1: Array[Int] = Array(1, 0, 0, 0, 0)
+
+scala> nums(1) = 2
+
+scala> nums(2) = 3
+
+scala> nums(3) = 4
+
+scala> nums(4) = 5
+
+scala> nums
+res6: Array[Int] = Array(1, 2, 3, 4, 5)
+
+
+
+
+--------------------------------------------------
+
+val nums : Array[Int] = Array[Int](1,2,3,4,5)
+
+(or)
+
+val nums = Array[Int](1,2,3,4,5)
+
+(or)
+
+val nums = Array(1,2,3,4,5)
+
+
+
+--------------------------------------------------
+
+scala> val nums : Array[Int] = Array[Int](1,2,3,4,5)
+nums: Array[Int] = Array(1, 2, 3, 4, 5)
+
+scala> val nums = Array[Int](1,2,3,4,5)
+nums: Array[Int] = Array(1, 2, 3, 4, 5)
+
+scala> val nums = Array(1,2,3,4,5)
+nums: Array[Int] = Array(1, 2, 3, 4, 5)
+
+scala> 
+
+
+
+--------------------------------------------------
+Scala Collections
+--------------------------------------------------
+In scala we have 2 types of collections
+
+1. Immutable Collection
+package: scala.collection.immutable
+
+2. Mutable Collection
+package: scala.collection.mutable
+
+
+Scala conversions
+--------------------------------------------------
+1. we can convert `Immutable Collection` into `Mutable Collection`
+
+2. we can convert `Mutable Collection` into `Immutable Collection`
+
+3. we can convert `Scala Collection` into `Java Collection`
+
+4. we can convert `Java Collection` into `Scala Collection`
+
+
+--------------------------------------------------
+Range in Scala
+--------------------------------------------------
+1 to 6
+1 until 6
+
+
+1 to 6
+
+(or)
+
+1 to 6 by 1
+
+--------------------------------------------------
+
+
+scala> 1 to 6
+res7: scala.collection.immutable.Range.Inclusive = Range(1, 2, 3, 4, 5, 6)
+
+scala> 1 until 6
+res8: scala.collection.immutable.Range = Range(1, 2, 3, 4, 5)
+
+
+
+
+--------------------------------------------------
+
+
+scala> 1 to 6
+res9: scala.collection.immutable.Range.Inclusive = Range(1, 2, 3, 4, 5, 6)
+
+scala> 1 to 6 by 1
+res10: scala.collection.immutable.Range = Range(1, 2, 3, 4, 5, 6)
+
+scala> 1 to 6 by 2
+res11: scala.collection.immutable.Range = Range(1, 3, 5)
+
+scala> 1 to 6 by 3
+res12: scala.collection.immutable.Range = Range(1, 4)
+
+
+
+--------------------------------------------------
+
+scala> 6 to 1
+res13: scala.collection.immutable.Range.Inclusive = Range()
+
+scala> 6 to 1 by 1
+res14: scala.collection.immutable.Range = Range()
+
+scala> 6 to 1 by -1
+res15: scala.collection.immutable.Range = Range(6, 5, 4, 3, 2, 1)
+
+scala> 
+
+
+
+--------------------------------------------------
+
+
+scala> 1 to 6
+res16: scala.collection.immutable.Range.Inclusive = Range(1, 2, 3, 4, 5, 6)
+
+scala> 1 to 6 by 1
+res17: scala.collection.immutable.Range = Range(1, 2, 3, 4, 5, 6)
+
+scala> 1 to 6 by 0.5
+<console>:12: error: type mismatch;
+ found   : Double(0.5)
+ required: Int
+       1 to 6 by 0.5
+                 ^
+
+scala> 1.0 to 6.0 by 0.5
+res19: scala.collection.immutable.NumericRange[Double] = NumericRange(1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0)
+
+scala> 1.0 to 6.0 by 0.6
+res20: scala.collection.immutable.NumericRange[Double] = NumericRange(1.0, 1.6, 2.2, 2.8000000000000003, 3.4000000000000004, 4.0, 4.6, 5.199999999999999, 5.799999999999999)
+
+scala> 1.0 to 6.0 by 0.7
+res21: scala.collection.immutable.NumericRange[Double] = NumericRange(1.0, 1.7, 2.4, 3.0999999999999996, 3.8, 4.5, 5.2, 5.9)
+
+
+
+--------------------------------------------------
+
+
+scala> 'a' to 'z'
+res23: scala.collection.immutable.NumericRange.Inclusive[Char] = NumericRange(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, r, s, t, u, v, w, x, y, z)
+
+scala> 'a' to 'z' by 1
+res24: scala.collection.immutable.NumericRange[Char] = NumericRange(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, r, s, t, u, v, w, x, y, z)
+
+scala> 'a' to 'z' by 2
+res25: scala.collection.immutable.NumericRange[Char] = NumericRange(a, c, e, g, i, k, m, o, q, s, u, w, y)
+
+scala> 'a' to 'z' by 3
+res26: scala.collection.immutable.NumericRange[Char] = NumericRange(a, d, g, j, m, p, s, v, y)
+
+
+
+
+--------------------------------------------------
+Syntax of Range:
+--------------------------------------------------
+
+<start_num> (to | until) <end_num> [by <step_num>]
+
+
+
+--------------------------------------------------
+For Loop in Scala
+--------------------------------------------------
+
+for(<identifier>   <-   <list of values / iterator>) {
+	body
+}
+
+
+
+--------------------------------------------------
+
+for(x <- 1 to 6) {
+ println(x)
+}
+
+
+(or)
+
+for(x <- 1 to 6) { println(x) }
+
+--------------------------------------------------
+
+scala> for(x <- 1 to 6) {
+     |  println(x)
+     | }
+1
+2
+3
+4
+5
+6
+
+
+scala> for(x <- 1 to 6) { println(x) }
+1
+2
+3
+4
+5
+6
+
+--------------------------------------------------
+
+for(x <- 1 to 6) { println(x) }
+
+for(x <- 1 to 6) { if(x % 2 == 0) println(x) }
+
+(or)
+
+for(x <- 1 to 6 if(x % 2 == 0)) { println(x) }
+
+--------------------------------------------------
+
+scala> for(x <- 1 to 6) { if(x % 2 == 0) println(x) }
+2
+4
+6
+
+scala> for(x <- 1 to 6 if(x % 2 == 0)) { println(x) }
+2
+4
+6
+
+
+--------------------------------------------------
+
+val res = for(x <- 1 to 6 ) { if(x % 2 == 0) x }
+
+
+val res = for(x <- 1 to 6 if(x % 2 == 0)) { x }
+
+
+
+--------------------------------------------------
+
+scala> for(x <- 1 to 6 ) { if(x % 2 == 0) x }
+
+scala> for(x <- 1 to 6 if(x % 2 == 0)) { x }
+
+scala> val res = for(x <- 1 to 6 ) { if(x % 2 == 0) x }
+
+scala> val res = for(x <- 1 to 6 if(x % 2 == 0)) { x }
+
+scala> res
+
+
+
+
+--------------------------------------------------
+
+val res = for(x <- 1 to 6 ) yield { if(x % 2 == 0) x }
+
+
+val res = for(x <- 1 to 6 if(x % 2 == 0)) yield { x }
+
+--------------------------------------------------
+
+scala> val res = for(x <- 1 to 6 ) yield { if(x % 2 == 0) x }
+res: scala.collection.immutable.IndexedSeq[AnyVal] = Vector((), 2, (), 4, (), 6)
+
+scala> val res = for(x <- 1 to 6 if(x % 2 == 0)) yield { x }
+res: scala.collection.immutable.IndexedSeq[Int] = Vector(2, 4, 6)
+
+scala> val res = for(x <- 1 to 6 if(x % 2 == 0)) yield { x }
+res: scala.collection.immutable.IndexedSeq[Int] = Vector(2, 4, 6)
+
+scala> res
+res36: scala.collection.immutable.IndexedSeq[Int] = Vector(2, 4, 6)
+
+
+
+
+--------------------------------------------------
+Functions in Scala
+--------------------------------------------------
+1. Anonymus Functions
+2. Named Functions
+3. Curried Functions
+
+
+1. Anonymus Functions
+--------------------------------------------------
+(a: Int, b: Int, c: Int) => { a + b + c }
+
+Note: to use anonymus functions, we need to assign to one variable
+
+
+val add = (a: Int, b: Int, c: Int) => { a + b + c }
+
+add(10,20,30)
+
+--------------------------------------------------
+
+scala> (a: Int, b: Int, c: Int) => { a + b + c }
+res37: (Int, Int, Int) => Int = <function3>
+
+scala> val add = (a: Int, b: Int, c: Int) => { a + b + c }
+add: (Int, Int, Int) => Int = <function3>
+
+scala> add(10,20,30)
+res38: Int = 60
+
+scala> add(10,20,3)
+res39: Int = 33
+
+
+
+
+2. Named Functions
+--------------------------------------------------
+val add = (a: Int, b: Int, c: Int) => { a + b + c }
+
+def add(a: Int, b: Int, c: Int) = { a + b + c }
+
+add(10,20,30)
+
+--------------------------------------------------
+
+scala> def add(a: Int, b: Int, c: Int) = { a + b + c }
+add: (a: Int, b: Int, c: Int)Int
+
+scala> add(10,20,30)
+res40: Int = 60
+
+scala> add(10,20,0)
+res41: Int = 30
+
+
+
+
+3. Curried Functions
+--------------------------------------------------
+val add = (a: Int, b: Int, c: Int) => { a + b + c }
+
+def add(a: Int, b: Int, c: Int) = { a + b + c }
+
+def add(a: Int)(b: Int)(c: Int) = { a + b + c }
+
+
+
+
+
+def add1(a: Int, b: Int, c: Int) = { a + b + c }
+def add2(a: Int, b: Int)(c: Int) = { a + b + c }
+def add3(a: Int)(b: Int, c: Int) = { a + b + c }
+def add4(a: Int)(b: Int)(c: Int) = { a + b + c }
+
+
+add1(10,20,30)
+add2(10,20)(30)
+add3(10)(20,30)
+add4(10)(20)(30)
+
+--------------------------------------------------
+scala> def add1(a: Int, b: Int, c: Int) = { a + b + c }
+add1: (a: Int, b: Int, c: Int)Int
+
+scala> def add2(a: Int, b: Int)(c: Int) = { a + b + c }
+add2: (a: Int, b: Int)(c: Int)Int
+
+scala> def add3(a: Int)(b: Int, c: Int) = { a + b + c }
+add3: (a: Int)(b: Int, c: Int)Int
+
+scala> def add4(a: Int)(b: Int)(c: Int) = { a + b + c }
+add4: (a: Int)(b: Int)(c: Int)Int
+
+scala> add1(10,20,30)
+res42: Int = 60
+
+scala> add2(10,20)(30)
+res43: Int = 60
+
+scala> add3(10)(20,30)
+res44: Int = 60
+
+scala> add4(10)(20)(30)
+res45: Int = 60
+
+
+
+
+
+--------------------------------------------------
+
+scala> add4(10)(20)(30)
+res46: Int = 60
+
+scala> add4(10)(20,30)
+<console>:16: error: too many arguments for method add4: (b: Int)(c: Int)Int
+       add4(10)(20,30)
+               ^
+
+scala> add3(10)(20,30)
+res48: Int = 60
+
+scala> add2(10)(20,30)
+<console>:16: error: not enough arguments for method add2: (a: Int, b: Int)(c: Int)Int.
+Unspecified value parameter b.
+       add2(10)(20,30)
+           ^
+
+
+
+--------------------------------------------------
+Factorial Functions
+--------------------------------------------------
+
+def factorial(n: Int) = {
+ var res = 1
+ for(x <- 1 to n) {
+  res = res * x
+ }
+ res
+}
+
+factorial(5)
+
+--------------------------------------------------
+
+scala> def factorial(n: Int) = {
+     |  val res = 1
+     |  for(x <- 1 to n) {
+     |   res = res * x
+     |  }
+     |  res
+     | }
+<console>:15: error: reassignment to val
+         res = res * x
+             ^
+
+scala> def factorial(n: Int) = {
+     |  var res = 1
+     |  for(x <- 1 to n) {
+     |   res = res * x
+     |  }
+     |  res
+     | }
+factorial: (n: Int)Int
+
+
+
+
+--------------------------------------------------
+
+scala> factorial(5)
+res50: Int = 120
+
+scala> factorial(4)
+res51: Int = 24
+
+scala> factorial(6)
+res52: Int = 720
+
+
+
+
+--------------------------------------------------
+Factorial Functions
+--------------------------------------------------
+
+def factorial(n: Int) = {
+ var res = 1
+ for(x <- 1 to n) {
+  res = res * x
+ }
+ res
+}
+
+def factorial(n: Int): Int = {
+ if(n == 1) 1
+ else n * factorial(n-1)
+}
+
+factorial(5)
+
+--------------------------------------------------
+
+
+scala> def factorial(n: Int) = {
+     |  if(n == 1) 1
+     |  else n * factorial(n-1)
+     | }
+<console>:15: error: recursive method factorial needs result type
+        else n * factorial(n-1)
+                 ^
+
+scala> def factorial(n: Int): Int = {
+     |  if(n == 1) 1
+     |  else n * factorial(n-1)
+     | }
+factorial: (n: Int)Int
+
+scala> factorial(5)
+res53: Int = 120
+
+
+
+
+--------------------------------------------------
+Collections in Scala
+--------------------------------------------------
+val nums: Array[Int] = Array[Int](1,2,3,4,5)
+val nums: List[Int] = List[Int](1,2,3,4,5)
+val nums: Set[Int] = Set[Int](1,2,3,4,5)
+val nums: Seq[Int] = Seq[Int](1,2,3,4,5)
+val nums: Vector[Int] = Vector[Int](1,2,3,4,5)
+val nums: Stream[Int] = Stream[Int](1,2,3,4,5)
+
+val nums: Stack[Int] = Stack[Int](1,2,3,4,5)
+val nums: Queue[Int] = Queue[Int](1,2,3,4,5)
+
+val nums: scala.collection.immutable.Stack[Int] = scala.collection.immutable.Stack[Int](1,2,3,4,5)
+
+val nums: scala.collection.mutable.Stack[Int] = scala.collection.mutable.Stack[Int](1,2,3,4,5)
+
+--------------------------------------------------
+scala> val nums: Array[Int] = Array[Int](1,2,3,4,5)
+nums: Array[Int] = Array(1, 2, 3, 4, 5)
+
+scala> val nums: List[Int] = List[Int](1,2,3,4,5)
+nums: List[Int] = List(1, 2, 3, 4, 5)
+
+scala> val nums: Set[Int] = Set[Int](1,2,3,4,5)
+nums: Set[Int] = Set(5, 1, 2, 3, 4)
+
+scala> val nums: Seq[Int] = Seq[Int](1,2,3,4,5)
+nums: Seq[Int] = List(1, 2, 3, 4, 5)
+
+scala> val nums: Vector[Int] = Vector[Int](1,2,3,4,5)
+nums: Vector[Int] = Vector(1, 2, 3, 4, 5)
+
+scala> val nums: Stream[Int] = Stream[Int](1,2,3,4,5)
+nums: Stream[Int] = Stream(1, ?)
+
+
+
+
+
+--------------------------------------------------
+
+scala> val nums: Stack[Int] = Stack[Int](1,2,3,4,5)
+<console>:11: error: not found: type Stack
+       val nums: Stack[Int] = Stack[Int](1,2,3,4,5)
+                 ^
+<console>:11: error: not found: value Stack
+       val nums: Stack[Int] = Stack[Int](1,2,3,4,5)
+                              ^
+
+scala> val nums: scala.collection.immutable.Stack[Int] = scala.collection.immutable.Stack[Int](1,2,3,4,5)
+warning: there was one deprecation warning; re-run with -deprecation for details
+nums: scala.collection.immutable.Stack[Int] = Stack(1, 2, 3, 4, 5)
+
+scala> val nums: scala.collection.mutable.Stack[Int] = scala.collection.mutable.Stack[Int](1,2,3,4,5)
+nums: scala.collection.mutable.Stack[Int] = Stack(1, 2, 3, 4, 5)
+
+
+
+
+--------------------------------------------------
+
+val nums: List[Int] = List[Int](1,2,3,4,5)
+
+(or)
+
+val nums = List[Int](1,2,3,4,5)
+
+(or)
+
+val nums = List(1,2,3,4,5)
+
+(or)
+
+val nums = (1 :: (2 :: (3 :: (4 :: (5 :: Nil)))))
+
+(or)
+
+val nums = 1 :: 2 :: 3 :: 4 :: 5 :: Nil
+
+
+--------------------------------------------------
+
+scala> val nums = (1 :: (2 :: (3 :: (4 :: (5 :: Nil)))))
+nums: List[Int] = List(1, 2, 3, 4, 5)
+
+scala> val nums = 1 :: 2 :: 3 :: 4 :: 5 :: Nil
+nums: List[Int] = List(1, 2, 3, 4, 5)
+
+scala> val nums = List(1,2,3,4,5)
+nums: List[Int] = List(1, 2, 3, 4, 5)
+
+
+--------------------------------------------------
+Examples on List
+--------------------------------------------------
+
+var nums = List(3,4,5)
+
+nums = 2 +: nums
+nums = nums :+ 6
+nums = 1 +: nums :+ 7
+
+--------------------------------------------------
+
+scala> var nums = List(3,4,5)
+nums: List[Int] = List(3, 4, 5)
+
+scala> nums = 2 +: nums
+nums: List[Int] = List(2, 3, 4, 5)
+
+scala> nums = nums :+ 6
+nums: List[Int] = List(2, 3, 4, 5, 6)
+
+scala> nums = 1 +: nums :+ 7
+nums: List[Int] = List(1, 2, 3, 4, 5, 6, 7)
+
+
+
+
+--------------------------------------------------
+val l1 = List(1,2,3)
+val l2 = List(4,5,6)
+
+val l3 = l1 +: l2
+val l3 = l1 :+ l2
+
+val l3 = l1 :: l2
+val l3 = l1 ::: l2
+
+--------------------------------------------------
+
+
+scala> val l1 = List(1,2,3)
+l1: List[Int] = List(1, 2, 3)
+
+scala> val l2 = List(4,5,6)
+l2: List[Int] = List(4, 5, 6)
+
+scala> val l3 = l1 +: l2
+l3: List[Any] = List(List(1, 2, 3), 4, 5, 6)
+
+scala> val l3 = l1 :+ l2
+l3: List[Any] = List(1, 2, 3, List(4, 5, 6))
+
+scala> val l3 = l1 :: l2
+l3: List[Any] = List(List(1, 2, 3), 4, 5, 6)
+
+scala> val l3 = l1 ::: l2
+l3: List[Int] = List(1, 2, 3, 4, 5, 6)
+
+
+
+--------------------------------------------------
+Examples on Map
+--------------------------------------------------
+var map = Map(1 -> "aaa", 2 -> "bbb", 3 -> "ccc")
+
+map = map + (4 -> "ddd", 5 -> "eee")
+
+map.keys
+
+map.vales
+
+map = map - (1)
+
+map = map - (3,5)
+
+--------------------------------------------------
+
+scala> var map = Map(1 -> "aaa", 2 -> "bbb", 3 -> "ccc")
+map: scala.collection.immutable.Map[Int,String] = Map(1 -> aaa, 2 -> bbb, 3 -> ccc)
+
+scala> map = map + (4 -> "ddd", 5 -> "eee")
+map: scala.collection.immutable.Map[Int,String] = Map(5 -> eee, 1 -> aaa, 2 -> bbb, 3 -> ccc, 4 -> ddd)
+
+scala> map
+res54: scala.collection.immutable.Map[Int,String] = Map(5 -> eee, 1 -> aaa, 2 -> bbb, 3 -> ccc, 4 -> ddd)
+
+scala> map.keys
+res55: Iterable[Int] = Set(5, 1, 2, 3, 4)
+
+scala> map.values
+res56: Iterable[String] = MapLike(eee, aaa, bbb, ccc, ddd)
+
+
+
+
+--------------------------------------------------
+
+scala> map
+res57: scala.collection.immutable.Map[Int,String] = Map(5 -> eee, 1 -> aaa, 2 -> bbb, 3 -> ccc, 4 -> ddd)
+
+scala> map = map - (1)
+map: scala.collection.immutable.Map[Int,String] = Map(5 -> eee, 2 -> bbb, 3 -> ccc, 4 -> ddd)
+
+scala> map
+res58: scala.collection.immutable.Map[Int,String] = Map(5 -> eee, 2 -> bbb, 3 -> ccc, 4 -> ddd)
+
+scala> map = map - (3,5)
+map: scala.collection.immutable.Map[Int,String] = Map(2 -> bbb, 4 -> ddd)
+
+scala> map
+res59: scala.collection.immutable.Map[Int,String] = Map(2 -> bbb, 4 -> ddd)
+
+
+
+
+
+--------------------------------------------------
+Scala Operations
+--------------------------------------------------
+It supports 2 types of operations
+
+1. Transformations
+<input is a list> ===> <output is a list>
+
+2. Actions
+<input is a list> ===> <output is a result>
+
+
+
+
+--------------------------------------------------
+Examples on Scala operations
+--------------------------------------------------
+
+val list = List(1,2,3,4,5,6)
+
+list.map(x => x + 1)
+
+--------------------------------------------------
+
+scala> val list = List(1,2,3,4,5,6)
+list: List[Int] = List(1, 2, 3, 4, 5, 6)
+
+scala> list.map(x => x + 1)
+res60: List[Int] = List(2, 3, 4, 5, 6, 7)
+
+scala> list.map(x => x * x)
+res61: List[Int] = List(1, 4, 9, 16, 25, 36)
+
+scala> list.min
+res62: Int = 1
+
+scala> list.max
+res63: Int = 6
+
+scala> list.sum
+res64: Int = 21
+
+scala> list.size
+res66: Int = 6
+
+scala> 
+
+
+
+
+--------------------------------------------------
+
+
+val list = List(1,2,3,4,5,6)
+
+val even = list.filter(x => x % 2 == 0)
+val odd = list.filter(x => x % 2 == 1)
+
+--------------------------------------------------
+
+scala> val list = List(1,2,3,4,5,6)
+list: List[Int] = List(1, 2, 3, 4, 5, 6)
+
+scala> val even = list.filter(x => x % 2 == 0)
+even: List[Int] = List(2, 4, 6)
+
+scala> val odd = list.filter(x => x % 2 == 1)
+odd: List[Int] = List(1, 3, 5)
+
+
+
+
+--------------------------------------------------
+
+val even = list.filter((x: Int) => { x % 2 == 0 })
+
+(or)
+
+val even = list.filter((x: Int) => x % 2 == 0)
+
+(or)
+
+val even = list.filter(x => x % 2 == 0)
+
+(or)
+
+val even = list.filter(_ % 2 == 0)
+
+--------------------------------------------------
+
+
+val square = list.map((x: Int) => { x * x })
+
+(or)
+
+val square = list.map((x: Int) => x * x)
+
+
+(or)
+
+val square = list.map(x => x * x)
+
+
+--------------------------------------------------
+
+Note: `_` is called as `Place Holder`
+
+
+
+--------------------------------------------------
+
+
+scala> val square = list.map(x => x * x)
+square: List[Int] = List(1, 4, 9, 16, 25, 36)
+
+scala> val square = list.map(_ * _)
+<console>:12: error: missing parameter type for expanded function ((x$1, x$2) => x$1.$times(x$2))
+       val square = list.map(_ * _)
+                             ^
+<console>:12: error: missing parameter type for expanded function ((x$1: <error>, x$2) => x$1.$times(x$2))
+       val square = list.map(_ * _)
+                                 ^
+
+
+--------------------------------------------------
+
+
+scala> val square = list.map(x => x * x)
+square: List[Int] = List(1, 4, 9, 16, 25, 36)
+
+scala> val square = list.map(_ * _)
+<console>:12: error: missing parameter type for expanded function ((x$1, x$2) => x$1.$times(x$2))
+       val square = list.map(_ * _)
+                             ^
+<console>:12: error: missing parameter type for expanded function ((x$1: <error>, x$2) => x$1.$times(x$2))
+       val square = list.map(_ * _)
+                                 ^
+
+scala> 
+
+scala> 2 ^ 3
+res67: Int = 1
+
+scala> 2 ** 3
+<console>:12: error: value ** is not a member of Int
+       2 ** 3
+         ^
+
+scala> Math.pow(2,3)
+res69: Double = 8.0
+
+scala> list.map(Math.pow(_,2))
+res70: List[Double] = List(1.0, 4.0, 9.0, 16.0, 25.0, 36.0)
+
+scala> 
+
+
+--------------------------------------------------
+
+
+
+
+--------------------------------------------------
+
+
+

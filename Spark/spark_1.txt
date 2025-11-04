@@ -1,0 +1,791 @@
+----------------------------------------
+ Apache Spark™ is a unified analytics engine for large-scale data processing. 
+----------------------------------------
+
+Spark Core
+-> Spark SQL
+-> Spark Streaming
+-> Spark MLLib
+-> Spark GraphX
+
+----------------------------------------
+
+Spark Context  --> it an entry point for any spark operations
+
+RDD --> Resilient Distributed Datasets
+
+Spark Session  --> it an entry point for any spark operations
+
+----------------------------------------
+
+Spark supports 4 programming languages
+
+1. Java
+2. Scala
+3. Python
+4. R
+
+----------------------------------------
+Spark Supports command line approach 3 programming languages
+
+1. Scala ---> spark-shell
+
+2. Python ---> pyspark
+
+3. R  -----> SparkR
+
+----------------------------------------
+Start spark with Scala in command line
+----------------------------------------
+Spark-1.x:
+------------------
+export SPARK_HOME=/home/orienit/spark/spark-1.6.0-bin-hadoop2.6
+export PATH=$SPARK_HOME/bin:$PATH
+
+
+
+1. Spark context available as sc.
+2. SQL context available as sqlContext.
+
+
+Welcome to
+      ____              __
+     / __/__  ___ _____/ /__
+    _\ \/ _ \/ _ `/ __/  '_/
+   /___/ .__/\_,_/_/ /_/\_\   version 1.6.0
+      /_/
+
+Using Scala version 2.10.5 (OpenJDK 64-Bit Server VM, Java 1.8.0_191)
+Type in expressions to have them evaluated.
+Type :help for more information.
+
+
+Spark-2.x:
+------------------
+1. Spark context available as 'sc'
+2. Spark session available as 'spark'
+
+
+
+Spark context Web UI available at http://192.168.0.100:4040
+Spark context available as 'sc' (master = local[*], app id = local-1545531356760).
+Spark session available as 'spark'.
+Welcome to
+      ____              __
+     / __/__  ___ _____/ /__
+    _\ \/ _ \/ _ `/ __/  '_/
+   /___/ .__/\_,_/_/ /_/\_\   version 2.1.1
+      /_/
+         
+Using Scala version 2.11.8 (OpenJDK 64-Bit Server VM, Java 1.8.0_191)
+Type in expressions to have them evaluated.
+Type :help for more information.
+
+scala> 
+
+
+----------------------------------------
+RDD functionality
+----------------------------------------
+1. Immutability
+--> Distributed
+--> Partitions
+--> Replication
+
+2. Lazy Evaluation
+
+3. Cacheable
+
+4. Type Infer
+
+----------------------------------------
+RDD Operations
+----------------------------------------
+1. Transformations
+--> Input is a RDD and Output is a RDD
+
+2. Actions
+--> Input is a RDD and Output is a Result
+
+
+NOTE:
+---------
+1. `Transformations` are lazy
+2. When we trigger the Action then only `Transformations` will execute
+
+
+----------------------------------------
+Examples
+----------------------------------------
+
+list <--- {1,2,3,4,5,6}
+
+
+Transformations:
+---------------------
+f1(x) <-- { x + 1 }
+f2(x) <-- { x * x}
+
+
+f1(list) <-- {2,3,4,5,6,7}
+f2(list) <-- {1,4,9,16,25,36}
+
+
+Actions:
+---------------------
+min(list) <-- 1
+max(list) <-- 6
+sum(list) <-- 21
+mul(list) <-- 720
+
+----------------------------------------
+How to create a RDD ?
+----------------------------------------
+We can create a RDD in 2 ways
+
+1. From Collections (List, Seq, Set, ....)
+
+val rdd = sc.parallelize(<collection>, <no.of partitions>)
+
+
+rdd = sc.parallelize(<collection>, <no.of partitions>)  --pyspark
+
+2. From Datasets (text file, csv, tsv, ...)
+
+val rdd = sc.textFile(<file path>, <no.of partitions>)
+
+
+rdd = sc.textFile(<file path>, <no.of partitions>)
+
+----------------------------------------
+Examples on RDD
+----------------------------------------
+val list = List(1,2,3,4,5,6)
+val rdd = sc.parallelize(list)
+
+val rdd = sc.parallelize(list, 2)
+
+rdd.min
+
+rdd.max
+
+rdd.sum
+
+rdd.count
+
+----------------------------------------
+How to know the no.of partitions in RDD
+----------------------------------------
+val no_of_partitions = rdd.getNumPartitions
+
+(or)
+
+val no_of_partitions = rdd.partitions.length
+
+
+
+
+----------------------------------------
+
+scala> val list = List(1,2,3,4,5,6)
+list: List[Int] = List(1, 2, 3, 4, 5, 6)
+
+scala> val rdd = sc.parallelize(list)
+rdd: org.apache.spark.rdd.RDD[Int] = ParallelCollectionRDD[0] at parallelize at <console>:26
+
+scala> rdd.getNumPartitions
+res0: Int = 4
+
+scala> rdd.partitions.length
+res1: Int = 4
+
+
+
+
+----------------------------------------
+
+scala> val rdd = sc.parallelize(list, 2)
+rdd: org.apache.spark.rdd.RDD[Int] = ParallelCollectionRDD[1] at parallelize at <console>:26
+
+scala> rdd.getNumPartitions
+res2: Int = 2
+
+
+
+
+
+----------------------------------------
+
+
+scala> rdd.collect()
+res3: Array[Int] = Array(1, 2, 3, 4, 5, 6)
+
+scala> rdd.min
+res4: Int = 1
+
+scala> rdd.max
+res5: Int = 6
+
+scala> rdd.sum
+res6: Double = 21.0
+
+scala> rdd.count
+res7: Long = 6
+
+
+----------------------------------------
+
+val rdd = sc.parallelize(list)
+rdd.glom()
+rdd.glom().collect()
+
+
+
+val rdd = sc.parallelize(list, 2)
+rdd.glom()
+rdd.glom().collect()
+
+----------------------------------------
+
+scala> val rdd = sc.parallelize(list)
+rdd: org.apache.spark.rdd.RDD[Int] = ParallelCollectionRDD[3] at parallelize at <console>:26
+
+scala> rdd.glom()
+res8: org.apache.spark.rdd.RDD[Array[Int]] = MapPartitionsRDD[4] at glom at <console>:29
+
+scala> rdd.glom().collect()
+res9: Array[Array[Int]] = Array(Array(1), Array(2, 3), Array(4), Array(5, 6))
+
+
+
+
+----------------------------------------
+
+
+scala> val rdd = sc.parallelize(list, 2)
+rdd: org.apache.spark.rdd.RDD[Int] = ParallelCollectionRDD[6] at parallelize at <console>:26
+
+scala> rdd.glom()
+res10: org.apache.spark.rdd.RDD[Array[Int]] = MapPartitionsRDD[7] at glom at <console>:29
+
+scala> rdd.glom().collect()
+res11: Array[Array[Int]] = Array(Array(1, 2, 3), Array(4, 5, 6))
+
+
+
+
+----------------------------------------
+
+def func1(x: Int) = { x + 1 }
+
+def func2(x: Int) = { x * x }
+
+val rdd = sc.parallelize(list, 2)
+
+rdd.map(func1)
+rdd.map(func1).collect()
+
+rdd.map(func2)
+rdd.map(func2).collect()
+
+
+PythonRDD[10] at RDD at PythonRDD.scala:53
+>>> rdd.map(func1).collect()
+[2, 3, 4, 5, 6, 7, 8]
+>>> rdd.map(lambda x : x + 1).collect()
+[2, 3, 4, 5, 6, 7, 8]
+
+----------------------------------------
+
+scala> def func1(x: Int) = { x + 1 }
+func1: (x: Int)Int
+
+scala> def func2(x: Int) = { x * x }
+func2: (x: Int)Int
+
+scala> val rdd = sc.parallelize(list, 2)
+rdd: org.apache.spark.rdd.RDD[Int] = ParallelCollectionRDD[9] at parallelize at <console>:26
+
+scala> rdd.map(func1)
+res12: org.apache.spark.rdd.RDD[Int] = MapPartitionsRDD[10] at map at <console>:31
+
+scala> rdd.map(func1).collect()
+res13: Array[Int] = Array(2, 3, 4, 5, 6, 7)
+
+scala> rdd.map(func2)
+res14: org.apache.spark.rdd.RDD[Int] = MapPartitionsRDD[12] at map at <console>:31
+
+scala> rdd.map(func2).collect()
+res15: Array[Int] = Array(1, 4, 9, 16, 25, 36)
+
+scala> 
+
+
+
+
+----------------------------------------
+
+def func3(x: Int) = { if(x % 2 == 1) x }
+
+def func4(x: Int) = { if(x % 2 == 0) x }
+
+val rdd = sc.parallelize(list, 2)
+
+rdd.map(func3)
+rdd.map(func3).collect()
+
+rdd.map(func4)
+rdd.map(func4).collect()
+
+
+
+----------------------------------------
+
+scala> def func3(x: Int) = { if(x % 2 == 1) x }
+func3: (x: Int)AnyVal
+
+scala> def func4(x: Int) = { if(x % 2 == 0) x }
+func4: (x: Int)AnyVal
+
+scala> val rdd = sc.parallelize(list, 2)
+rdd: org.apache.spark.rdd.RDD[Int] = ParallelCollectionRDD[14] at parallelize at <console>:26
+
+scala> rdd.map(func3)
+res16: org.apache.spark.rdd.RDD[AnyVal] = MapPartitionsRDD[15] at map at <console>:31
+
+scala> rdd.map(func3).collect()
+res17: Array[AnyVal] = Array(1, (), 3, (), 5, ())
+
+
+----------------------------------------
+
+def func5(x: Int) = { if(x % 2 == 1) true else false}
+
+def func6(x: Int) = { if(x % 2 == 0) true else false}
+
+val rdd = sc.parallelize(list, 2)
+
+rdd.filter(func5)
+rdd.filter(func5).collect()
+
+rdd.filter(func6)
+rdd.filter(func6).collect()
+
+
+----------------------------------------
+
+scala> def func5(x: Int) = { if(x % 2 == 1) true else false}
+func5: (x: Int)Boolean
+
+scala> def func6(x: Int) = { if(x % 2 == 0) true else false}
+func6: (x: Int)Boolean
+
+scala> val rdd = sc.parallelize(list, 2)
+rdd: org.apache.spark.rdd.RDD[Int] = ParallelCollectionRDD[18] at parallelize at <console>:26
+
+scala> rdd.filter(func5)
+res19: org.apache.spark.rdd.RDD[Int] = MapPartitionsRDD[19] at filter at <console>:31
+
+scala> rdd.filter(func5).collect()
+res20: Array[Int] = Array(1, 3, 5)
+
+scala> rdd.filter(func6)
+res21: org.apache.spark.rdd.RDD[Int] = MapPartitionsRDD[21] at filter at <console>:31
+
+scala> rdd.filter(func6).collect()
+res22: Array[Int] = Array(2, 4, 6)
+
+scala> 
+
+
+
+
+----------------------------------------
+
+
+
+def func5(x: Int) = { if(x % 2 == 1) true else false}
+
+def func6(x: Int) = { if(x % 2 == 0) true else false}
+
+val rdd = sc.parallelize(list, 2)
+
+rdd.filter(func5)
+rdd.filter(func5).collect()
+
+rdd.filter(func6)
+rdd.filter(func6).collect()
+
+
+(OR)
+
+val rdd = sc.parallelize(list, 2)
+
+rdd.filter((x: Int) => { x % 2 == 1 } )
+
+
+rdd.filter((x: Int) => { x % 2 == 1 } ).collect()
+
+(or)
+
+rdd.filter((x: Int) => x % 2 == 1 ).collect()
+
+(or)
+
+rdd.filter(x => x % 2 == 1 ).collect()
+
+(or)
+
+rdd.filter(_ % 2 == 1 ).collect()
+
+
+
+
+
+
+
+----------------------------------------
+
+
+scala> val rdd = sc.parallelize(list, 2)
+rdd: org.apache.spark.rdd.RDD[Int] = ParallelCollectionRDD[23] at parallelize at <console>:26
+
+scala> rdd.filter((x: Int) => { x % 2 == 1 } )
+res23: org.apache.spark.rdd.RDD[Int] = MapPartitionsRDD[24] at filter at <console>:29
+
+scala> rdd.filter((x: Int) => { x % 2 == 1 } ).collect()
+res24: Array[Int] = Array(1, 3, 5)
+
+
+
+
+----------------------------------------
+
+scala> rdd.filter((x: Int) => { x % 2 == 1 } ).collect()
+res25: Array[Int] = Array(1, 3, 5)
+
+scala> rdd.filter((x: Int) => x % 2 == 1 ).collect()
+res26: Array[Int] = Array(1, 3, 5)
+
+scala> rdd.filter(x => x % 2 == 1 ).collect()
+res27: Array[Int] = Array(1, 3, 5)
+
+scala> rdd.filter(_ % 2 == 1 ).collect()
+res28: Array[Int] = Array(1, 3, 5)
+
+
+
+
+----------------------------------------
+
+
+
+
+
+----------------------------------------
+
+scala> rdd.aggregate
+<console>:29: error: missing argument list for method aggregate in class RDD
+Unapplied methods are only converted to functions when a function type is expected.
+You can make this conversion explicit by writing `aggregate _` or `aggregate(_)(_,_)(_)` instead of `aggregate`.
+       rdd.aggregate
+           ^
+
+scala> rdd.aggregate()
+<console>:29: error: missing argument list for method aggregate in class RDD
+Unapplied methods are only converted to functions when a function type is expected.
+You can make this conversion explicit by writing `aggregate _` or `aggregate(_)(_,_)(_)` instead of `aggregate`.
+       rdd.aggregate()
+                    ^
+
+
+scala> rdd.aggregate()()
+<console>:29: error: not enough arguments for method aggregate: (seqOp: (Unit, Int) => Unit, combOp: (Unit, Unit) => Unit)(implicit evidence$30: scala.reflect.ClassTag[Unit])Unit.
+Unspecified value parameters seqOp, combOp.
+       rdd.aggregate()()
+                      ^
+
+
+
+----------------------------------------
+
+aggregate: (seqOp: (Unit, Int) => Unit, combOp: (Unit, Unit) => Unit)
+
+seqOp: (Unit, Int) => Unit
+combOp: (Unit, Unit) => Unit
+intialVal : Unit
+
+rdd.aggregate(intialVal)(seqOp, combOp)
+
+----------------------------------------
+Sum the list of values in RDD using `aggregate`
+----------------------------------------
+
+
+seqOp: (Unit, Int) => Unit
+combOp: (Unit, Unit) => Unit
+intialVal : Unit
+
+rdd.aggregate(intialVal)(seqOp, combOp)
+
+(or)
+
+def seqOp(Unit, Int) : Unit = {}
+def combOp(Unit, Unit) : Unit = {}
+val intialVal: Unit = 
+
+rdd.aggregate(intialVal)(seqOp, combOp)
+
+
+----------------------------------------
+1,2,3,4,5
+
+
+def seqOp(res: Long, data: Int) : Long = { res + data }
+def combOp(res1: Long, res2: Long) : Long = { res1 + res2 }
+val intialVal: Long = 0
+
+
+def seqOp(res: Long, data: Int) : Long = { res + data }
+def combOp(res1: Long, res2: Long) : Long = { res1 + res2 }
+val intialVal: Long = 0
+
+
+val rdd = sc.parallelize(list, 2)
+rdd.aggregate(intialVal)(seqOp, combOp)
+
+(0)(0+1,0+1)
+(0)(0+2,1+2)
+(0)(0+3,3+3)
+(0)(0+4,6+4)
+
+
+
+
+
+----------------------------------------
+
+
+scala> def seqOp(res: Long, data: Int) : Long = { res + data }
+seqOp: (res: Long, data: Int)Long
+
+scala> def combOp(res1: Long, res2: Long) : Long = { res1 + res2 }
+combOp: (res1: Long, res2: Long)Long
+
+scala> val intialVal: Long = 0
+intialVal: Long = 0
+
+scala> val rdd = sc.parallelize(list, 2)
+rdd: org.apache.spark.rdd.RDD[Int] = ParallelCollectionRDD[33] at parallelize at <console>:26
+
+scala> rdd.aggregate(intialVal)(seqOp, combOp)
+res37: Long = 21
+
+
+
+----------------------------------------
+
+def seqOp(res: Long, data: Int) : Long = { res + data }
+def combOp(res1: Long, res2: Long) : Long = { res1 + res2 }
+val intialVal: Long = 1
+
+val rdd = sc.parallelize(list, 2)
+rdd.aggregate(intialVal)(seqOp, combOp)
+
+
+
+----------------------------------------
+
+def seqOp(res: Long, data: Int) : Long = { res + data }
+def combOp(res1: Long, res2: Long) : Long = { res1 + res2 }
+val intialVal: Long = 0
+
+val rdd = sc.parallelize(list, 2)
+rdd.aggregate(intialVal)(seqOp, combOp)
+
+
+----------------------------------------
+Sum the list of values in RDD using `aggregate`
+----------------------------------------
+
+def seqOp(res: Long, data: Int) : Long = { res + data }
+def combOp(res1: Long, res2: Long) : Long = { res1 + res2 }
+val intialVal: Long = 0
+
+val rdd = sc.parallelize(list, 2)
+rdd.aggregate(intialVal)(seqOp, combOp)
+
+
+
+----------------------------------------
+Multiply the list of values in RDD using `aggregate`
+----------------------------------------
+
+def seqOp(res: Long, data: Int) : Long = { res * data }
+def combOp(res1: Long, res2: Long) : Long = { res1 * res2 }
+val intialVal: Long = 1
+
+val rdd = sc.parallelize(list, 2)
+rdd.aggregate(intialVal)(seqOp, combOp)
+
+----------------------------------------
+Minimum the list of values in RDD using `aggregate`
+----------------------------------------
+
+def seqOp(res: Long, data: Int) : Long = { res min data }
+def combOp(res1: Long, res2: Long) : Long = { res1 min res2 }
+val intialVal: Long = Long.MaxValue
+
+val rdd = sc.parallelize(list, 2)
+rdd.aggregate(intialVal)(seqOp, combOp)
+
+
+----------------------------------------
+Maximum the list of values in RDD using `aggregate`
+----------------------------------------
+
+def seqOp(res: Long, data: Int) : Long = { res max data }
+def combOp(res1: Long, res2: Long) : Long = { res1 max res2 }
+val intialVal: Long = Long.MinValue
+
+-------------------------------------
+
+def seqOp(res, data) : 
+	  res max data
+def combOp(res1, res2) : 
+	return res1 + res2
+intialVal = 0
+
+    >>> seqOp = (lambda x, y: (x[0] + y, x[1] + 1))
+    >>> combOp = (lambda x, y: (x[0] + y[0], x[1] + y[1]))
+    >>> sc.parallelize([1, 2, 3, 4]).aggregate((0, 0), seqOp, combOp)
+    (10, 4)
+    >>> sc.parallelize([]).aggregate((0, 0), seqOp, combOp)
+    (0, 0)
+
+
+
+
+
+
+
+val rdd = sc.parallelize(list, 2)
+rdd.aggregate(intialVal)(seqOp, combOp)
+
+(or)
+
+rdd.aggregate(Long.MinValue)(_ max _, _ max _)
+
+
+
+----------------------------------------
+
+
+
+scala> def seqOp(res: Long, data: Int) : Long = { res * data }
+seqOp: (res: Long, data: Int)Long
+
+scala> def combOp(res1: Long, res2: Long) : Long = { res1 * res2 }
+combOp: (res1: Long, res2: Long)Long
+
+scala> val intialVal: Long = 1
+intialVal: Long = 1
+
+scala> 
+
+scala> val rdd = sc.parallelize(list, 2)
+rdd: org.apache.spark.rdd.RDD[Int] = ParallelCollectionRDD[36] at parallelize at <console>:26
+
+scala> rdd.aggregate(intialVal)(seqOp, combOp)
+res44: Long = 720
+
+
+
+----------------------------------------
+
+
+scala> def seqOp(res: Long, data: Int) : Long = { res min data }
+seqOp: (res: Long, data: Int)Long
+
+scala> def combOp(res1: Long, res2: Long) : Long = { res1 min res2 }
+combOp: (res1: Long, res2: Long)Long
+
+scala> val intialVal: Long = Long.MaxValue
+intialVal: Long = 9223372036854775807
+
+scala> 
+
+scala> val rdd = sc.parallelize(list, 2)
+rdd: org.apache.spark.rdd.RDD[Int] = ParallelCollectionRDD[37] at parallelize at <console>:26
+
+scala> rdd.aggregate(intialVal)(seqOp, combOp)
+res45: Long = 1
+
+
+
+----------------------------------------
+
+
+scala> def seqOp(res: Long, data: Int) : Long = { res max data }
+seqOp: (res: Long, data: Int)Long
+
+scala> def combOp(res1: Long, res2: Long) : Long = { res1 max res2 }
+combOp: (res1: Long, res2: Long)Long
+
+scala> val intialVal: Long = Long.MinValue
+intialVal: Long = -9223372036854775808
+
+scala> 
+
+scala> val rdd = sc.parallelize(list, 2)
+rdd: org.apache.spark.rdd.RDD[Int] = ParallelCollectionRDD[38] at parallelize at <console>:26
+
+scala> rdd.aggregate(intialVal)(seqOp, combOp)
+res46: Long = 6
+
+
+
+
+----------------------------------------
+
+val sum = rdd.aggregate(0)(_ + _, _ + _)
+
+val mul = rdd.aggregate(1)(_ * _, _ * _)
+
+val min = rdd.aggregate(Long.MaxValue)(_ min _, _ min _)
+
+val max = rdd.aggregate(Long.MinValue)(_ max _, _ max _)
+-------------------------------------------------------------------------------
+seqOp = (lambda x, y: (x[0] + y, x[1] + 1))
+combOp = (lambda x, y: (x[0] + y[0], x[1] + y[1]))
+sc.parallelize([1, 2, 3, 4]).aggregate((0, 0), seqOp, combOp)
+    (10, 4)
+sc.parallelize([]).aggregate((0, 0), seqOp, combOp)
+    (0, 0)
+-----------------------------------------------------------------
+seqOp = (lambda x, y: (x + y))
+combOp = (lambda x, y: (x + y))
+sc.parallelize([1, 2, 3, 4]).aggregate((0), seqOp, combOp)
+
+op = (lambda x, y: (x + y))
+sc.parallelize([1, 2, 3, 4]).fold((0),op)
+
+>>> op = (lambda x, y: (x + y))
+>>> sc.parallelize([1, 2, 3, 4]).fold((0),op)
+10
+>>> sc.parallelize([1, 2, 3, 4]).reduce(op)
+10
+----------------------------------------------------------------------
+
+
+----------------------------------------
+Average the list of values in RDD using `aggregate`
+----------------------------------------
+val intialVal: Unit = 
+def seqOp(Unit, Int) : Unit = {}
+def combOp(Unit, Unit) : Unit = {}
+
+rdd.aggregate(intialVal)(seqOp, combOp)
+
+----------------------------------------
+

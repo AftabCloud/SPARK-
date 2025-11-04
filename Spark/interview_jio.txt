@@ -1,0 +1,60 @@
+
+
+select col1, col2, lead(col2,1,0) over( partition by col1 order by col2) as next_values from table1
+
+
+----------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+------------------------------------------------------------------------
+
+arr1 = [1,2,3,4,5]
+
+arr2 = [1,2,3,4,9]
+
+
+output  = [1,2,3,4,6]
+
+output2 = [1,2,3,5,0]
+
+----------------------------------------------------------------------------
+
+	arr_size = len(arr1)
+	arr1 = arr1.append(arr1[arr_size - 1] + 1)
+
+j = 1
+n = 9
+x = 1
+for i in arr2:
+	
+	arr_size = len(arr1)
+        if arr2[i] < n:
+		rim = (arr2[[arr_size - 1] + j) %(arr2[[arr_size - 1])
+		out1 = arr2.append(arr1[arr_size - x] + rim)
+		arr1[arr_size - 1] = 0
+	
+-----------------------------------------------------------------
+
+df1 = spark.read.csv("path/file1")
+
+a int
+b string
+c long
+d timestamp
+
+
+---------------------------------------------------------------------------------------
+
+df1 = df.withColumn(first_name, split("b"," ")[0]).withColumn(last_name, split("b"," ")[1])
+
+df1.write.jdbc("url","url").option("dbname","dbname"
+
+
+
+----------------------------------------------------------------------------------------
+		
+

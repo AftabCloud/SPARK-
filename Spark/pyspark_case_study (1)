@@ -1,0 +1,79 @@
+from pyspark.sql.session import SparkSession
+from pyspark.sql.functions import *
+from pyspark.sql.window import Window
+from pyspark.sql import SQLContext
+
+spark = SparkSession.builder.appName("Thrd_Pty_Surr").getOrCreate()
+
+sc = spark.sparkContext
+
+sqlContext = SQLContext(sc)
+
+varDf1 = spark.read.load("file:///home/orienit/project/pyspark/file1", format="csv", sep="|", inferSchema="true", header="true")
+
+varcols = ["acc_no", "acc_id"]
+
+indexDf = varDf1.withColumn("Index", row_number().over(Window.orderBy(varcols)))
+
+SurrDf1 = indexDf.select(col("Index").alias("surrogate_key"),col("acc_no"),col("acc_id"))
+
+SurrDf2 = indexDf.select(col("load_date"),col("Index").alias("surrogate_key"),col("balance"))
+
+SurrDf1.write.mode('overwrite').format('csv').option('delimiter','|').option("escape",' ').option("quote", ' ').option("ignoreLeadingWhiteSpace","false").option("ignoreTrailingWhiteSpace","false").option("emptyValue",None).option("nullvaule",None).save("file:///home/orienit/project/pyspark/output1")
+
+SurrDf2.write.mode('overwrite').format('csv').option('delimiter','|').option("escape",' ').option("quote", ' ').option("ignoreLeadingWhiteSpace","false").option("ignoreTrailingWhiteSpace","false").option("emptyValue",None).option("nullvaule",None).save("file:///home/orienit/project/pyspark/output2")
+
+
+MaxId = 0
+
+MaxId = int(MaxId) + int(SurrDf2.count())
+
+Max_Surr_Key = spark.createDataFrame([(MaxId,)], ["count"])
+
+---------------------------------------------------------------------------------------------------------------------------------
+
+Max_Surr_Key.write.mode('overwrite').format('csv').option('delimiter','|').save("file:///home/orienit/project/pyspark/MaxId")
+
+MaxId=sc.textFile("file:///home/orienit/project/pyspark/MaxId").first()
+
+varDf2 = spark.read.load("file:///home/orienit/project/pyspark/file2", format="csv", sep="|", inferSchema="true", header="true")
+
+joinexp = varDf2["acc_no"] == SurrDf1["acc_no"]
+
+# splitjoin = varDf2.join(SurrDf1, joinexp, how='left')
+
+splitjoin = varDf2.join(SurrDf1, joinexp, how='left').select(varDf2['load_date'], varDf2['acc_no'], varDf2['acc_id'], SurrDf1['surrogate_key'])
+
+#newaccno = splitjoin.where(col('surrogate_key').isNull())
+
+newaccno = splitjoin.where(col('surrogate_key').isNull()).drop('surrogate_key')
+
+newaccno.write.mode('overwrite').format('csv').option('delimiter','|').option("escape",' ').option("quote", ' ').option("ignoreLeadingWhiteSpace","false").option("ignoreTrailingWhiteSpace","false").option("emptyValue",None).option("nullvaule",None).save("file:///home/orienit/project/pyspark/newaccno")
+
+
+#oldaccno = splitjoin.where(col('surrogate_key').isNotNull())
+
+oldaccno = splitjoin.where(col('surrogate_key').isNotNull()).drop('surrogate_key')
+
+
+oldaccno.write.mode('overwrite').format('csv').option('delimiter','|').option("escape",' ').option("quote", ' ').option("ignoreLeadingWhiteSpace","false").option("ignoreTrailingWhiteSpace","false").option("emptyValue",None).option("nullvaule",None).save("file:///home/orienit/project/pyspark/oldaccno")
+
+varcols2 = ["acc_no", "acc_id"]
+
+
+#indexDf2 = newaccno.withColumn("Index", row_number().over(Window.orderBy(varcols2)))
+
+SurrDf3 = newaccno.withColumn("surrogate_key", row_number().over(Window.orderBy(varcols2)) + int(MaxId))
+
+SurrDf4 = SurrDf3.select(col("surrogate_key"), col("acc_no"), col("acc_id"))
+
+
+SurrDf4.write.mode('overwrite').format('csv').option('delimiter','|').option("escape",' ').option("quote", ' ').option("ignoreLeadingWhiteSpace","false").option("ignoreTrailingWhiteSpace","false").option("emptyValue",None).option("nullvaule",None).save("file:///home/orienit/project/pyspark/output3")
+
+
+
+
+----------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+

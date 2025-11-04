@@ -1,0 +1,4172 @@
+--------------------------------------------
+SCALA (Scalable Language)
+--------------------------------------------
+Object Oriented + Funcational Oriented Programming Language
+
+Scala-2.10 ===> Java-1.7+
+Scala-2.11 ===> Java-1.8+
+
+--------------------------------------------
+Immutable --> We can't change the values
+
+
+Mutable --> We can change the values
+
+
+--------------------------------------------
+Java:
+--------------------------------------------
+String is immutable
+StringBuffer & StringBuilder is mutable
+
+
+String name = "kalyan";
+System.out.println(name);
+
+name = "xyz";
+System.out.println(name);
+
+--------------------------------------------
+Scala
+--------------------------------------------
+val --> value --> it is immutable
+
+var --> varialbe --> it is mutable
+
+
+
+
+
+--------------------------------------------
+Java Syntax
+--------------------------------------------
+<data_type>  <identifier> = <value / expression> ;
+
+
+--------------------------------------------
+Scala Syntax
+--------------------------------------------
+val <identifier> : <data_type> = <value / expression> 
+
+var <identifier> : <data_type> = <value / expression> 
+
+--------------------------------------------
+REPL
+--------------------------------------------
+REPL --> Read Evaluate Print Loop
+
+Scala, Python, R, Groovy, Java-1.9+ --> we have repl support
+
+
+Scala, Java, Groovy ---> Static approach
+R, Python --> Dynamic Approach
+
+
+--------------------------------------------
+
+orienit@test:~$ python
+Python 3.5.2 (default, Nov 12 2018, 13:43:14) 
+[GCC 5.4.0 20160609] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> x = 1
+>>> x
+1
+>>> type(x)
+<class 'int'>
+>>> 
+>>> x = "kalyan"
+>>> 
+>>> x
+'kalyan'
+>>> type(x)
+<class 'str'>
+>>> 
+
+
+
+
+
+
+--------------------------------------------
+
+
+`scala` is the start command for scala in command line.
+
+
+--------------------------------------------
+
+orienit@test:~$ scala
+Welcome to Scala 2.11.8 (OpenJDK 64-Bit Server VM, Java 1.8.0_191).
+Type in expressions for evaluation. Or try :help.
+
+scala> 
+
+
+--------------------------------------------
+
+val name : String = "kalyan"
+
+println(name)
+
+
+name = "xyz"
+
+--------------------------------------------
+
+scala> val name : String = "kalyan"
+name: String = kalyan
+
+scala> println(name)
+kalyan
+
+
+scala> name = "xyz"
+<console>:12: error: reassignment to val
+       name = "xyz"
+            ^
+
+--------------------------------------------
+
+var name : String = "kalyan"
+
+println(name)
+
+name = "xyz"
+
+
+
+--------------------------------------------
+
+
+
+scala> var name : String = "kalyan"
+name: String = kalyan
+
+scala> println(name)
+kalyan
+
+scala> name = "xyz"
+name: String = xyz
+
+scala> println(name)
+xyz
+
+
+
+
+--------------------------------------------
+
+Type Infer --> Scala automatically find the `data_type` from `value / expression`
+
+
+-------------------------------------------
+
+
+scala> var name : String = "kalyan"
+name: String = kalyan
+
+scala> var name = "kalyan"
+name: String = kalyan
+
+scala> val x = 1
+x: Int = 1
+
+scala> val x = 1l
+x: Long = 1
+
+scala> val x = 1d
+x: Double = 1.0
+
+scala> val x = 1f
+x: Float = 1.0
+
+
+
+
+
+--------------------------------------------
+
+
+Python:
+------------
+>>> x = 1
+>>> x = 'c'
+>>> x = "kalyan"
+>>> type(x)
+<class 'str'>
+>>> 
+
+
+Scala:
+-----------
+scala> var x = 1
+x: Int = 1
+
+scala> x = 'c'
+x: Int = 99
+
+scala> x = "kalyan"
+<console>:12: error: type mismatch;
+ found   : String("kalyan")
+ required: Int
+       x = "kalyan"
+           ^
+
+scala> 
+
+
+
+
+
+--------------------------------------------
+
+Java:
+----------
+Primmitive Datatypes => int, float, double, long, char, ...
+
+Wrapper Classes ==> Integer, Long, Float, Double, ...
+
+
+Note: 
+---------
+1. In scala everything is an Object
+2. we can serialize the Objects
+3. We can't serialize the primmitive datatypes
+
+--------------------------------------------
+
+
+scala> 1
+res3: Int = 1
+
+scala> 1l
+res4: Long = 1
+
+scala> 1d
+res5: Double = 1.0
+
+scala> 1f
+res6: Float = 1.0
+
+
+
+
+
+--------------------------------------------
+
+
+scala> val a = 10
+a: Int = 10
+
+scala> val b = 20
+b: Int = 20
+
+scala> val c = a + b
+c: Int = 30
+
+scala> val c = a.+(b)
+c: Int = 30
+
+scala> val c = a - b
+c: Int = -10
+
+scala> val c = a * b
+c: Int = 200
+
+scala> val c = a % b
+c: Int = 10
+
+scala> 
+-------------------------------------------
+
+
+
+
+--------------------------------------------
+
+
+scala> val a = 10
+a: Int = 10
+
+scala> val b = 20
+b: Int = 20
+
+scala> val c = a + b
+c: Int = 30
+
+scala> val c = a min b
+c: Int = 10
+
+scala> val c = a max b
+c: Int = 20
+
+scala> val c = a.max(b)
+c: Int = 20
+
+
+
+--------------------------------------------
+
+Note:
+-------
+1. Scala supports `Operator Overloading` like C++
+2. Java doesn't support `Operator Overloading`
+
+Java:
+------------
+A a1 = new A(1);
+A a2 = new A(2);
+A a3 = a1 + a2; // not allowed
+
+
+--------------------------------------------
+Array Syntax in Java
+--------------------------------------------
+<data_type>[]  <identifier> = new <data_type>[<size>];
+
+<identifier>[index] = <value>;
+
+
+(or)
+
+<data_type>[]  <identifier> = { list of values};
+
+
+--------------------------------------------
+Array Syntax in Scala
+--------------------------------------------
+val <identifier> : Array[<data_type>] = new Array[<data_type>](<size>)
+
+<identifier>(index) = <value>
+
+
+(or)
+
+val <identifier> : Array[<data_type>] = Array[<data_type>](list of values)
+
+
+--------------------------------------------
+Examples on Array
+--------------------------------------------
+val nums : Array[Int] = new Array[Int](5)
+nums(0) = 10
+nums(1) = 20
+nums(2) = 30
+nums(3) = 40
+nums(4) = 50
+
+(or)
+
+val nums : Array[Int] = Array[Int](10, 20, 30, 40, 50)
+
+--------------------------------------------
+
+scala> val nums : Array[Int] = new Array[Int](5)
+nums: Array[Int] = Array(0, 0, 0, 0, 0)
+
+scala> nums
+res7: Array[Int] = Array(0, 0, 0, 0, 0)
+
+scala> nums(0)
+res8: Int = 0
+
+scala> nums(0) = 10
+
+scala> nums(0)
+res10: Int = 10
+
+scala> nums
+res11: Array[Int] = Array(10, 0, 0, 0, 0)
+
+scala> nums(1) = 20
+
+scala> nums
+res13: Array[Int] = Array(10, 20, 0, 0, 0)
+
+
+
+
+
+
+--------------------------------------------
+
+scala> val nums : Array[Int] = new Array[Int](5)
+nums: Array[Int] = Array(0, 0, 0, 0, 0)
+
+scala> nums(0) = 10
+
+scala> nums(1) = 20
+
+scala> nums(2) = 30
+
+scala> nums(3) = 40
+
+scala> nums(4) = 50
+
+scala> nums
+res19: Array[Int] = Array(10, 20, 30, 40, 50)
+
+scala> val nums : Array[Int] = Array[Int](10, 20, 30, 40, 50)
+nums: Array[Int] = Array(10, 20, 30, 40, 50)
+
+scala> nums
+res20: Array[Int] = Array(10, 20, 30, 40, 50)
+
+
+
+
+
+--------------------------------------------
+
+
+val nums : Array[Int] = Array[Int](10, 20, 30, 40, 50)
+
+(or)
+
+val nums = Array[Int](10, 20, 30, 40, 50)
+
+(or)
+
+val nums1 = Array(10, 20, 30, 40, 50)
+
+
+--------------------------------------------
+
+scala> val nums : Array[Int] = Array[Int](10, 20, 30, 40, 50)
+nums: Array[Int] = Array(10, 20, 30, 40, 50)
+
+scala> val nums = Array[Int](10, 20, 30, 40, 50)
+nums: Array[Int] = Array(10, 20, 30, 40, 50)
+
+scala> val nums = Array(10, 20, 30, 40, 50)
+nums: Array[Int] = Array(10, 20, 30, 40, 50)
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+val nums = Array[Int](10, 20, 30, 40, 50)
+nums(0) = 100
+nums
+
+
+
+--------------------------------------------
+
+
+scala> val nums = Array[Int](10, 20, 30, 40, 50)
+nums: Array[Int] = Array(10, 20, 30, 40, 50)
+
+scala> nums(0) = 100
+
+scala> nums
+res22: Array[Int] = Array(100, 20, 30, 40, 50)
+
+scala> nums(0) = 100
+
+scala> nums = 100
+<console>:12: error: reassignment to val
+       nums = 100
+            ^
+
+scala> nums = 'x'
+<console>:12: error: reassignment to val
+       nums = 'x'
+            ^
+
+
+
+
+--------------------------------------------
+
+scala> var nums = Array[Int](10, 20, 30, 40, 50)
+nums: Array[Int] = Array(10, 20, 30, 40, 50)
+
+scala> nums = 100
+<console>:12: error: type mismatch;
+ found   : Int(100)
+ required: Array[Int]
+       nums = 100
+              ^
+
+scala> nums = Array(100)
+nums: Array[Int] = [I@40df6090
+
+scala> nums
+res24: Array[Int] = Array(100)
+
+
+
+
+
+
+--------------------------------------------
+In scala we have 2 types of collections
+
+1. Immutable Collections
+--> Package: scala.collection.immutable
+
+2. Mutable Collections
+--> Package: scala.collection.mutable
+
+
+--------------------------------------------
+Range:
+--------------------------------------------
+1 to 10
+1 until 10
+
+
+1 to 10
+1 to 10 by 1
+1 to 10 by 2
+1 to 10 by 3
+
+10 to 1
+10 to 1 by 1
+10 to 1 by -1
+
+--------------------------------------------
+
+scala> 1 to 10
+res25: scala.collection.immutable.Range.Inclusive = Range(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
+
+scala> 1 until 10
+res26: scala.collection.immutable.Range = Range(1, 2, 3, 4, 5, 6, 7, 8, 9)
+
+
+
+scala> 1 to 10
+res27: scala.collection.immutable.Range.Inclusive = Range(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
+
+scala> 1 to 10 by 1
+res28: scala.collection.immutable.Range = Range(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)
+
+scala> 1 to 10 by 2
+res29: scala.collection.immutable.Range = Range(1, 3, 5, 7, 9)
+
+scala> 1 to 10 by 3
+res30: scala.collection.immutable.Range = Range(1, 4, 7, 10)
+
+
+
+
+--------------------------------------------
+
+scala> 10 to 1
+res31: scala.collection.immutable.Range.Inclusive = Range()
+
+scala> 10 to 1 by 1
+res32: scala.collection.immutable.Range = Range()
+
+scala> 
+
+scala> 10 to 1 by -1
+res33: scala.collection.immutable.Range = Range(10, 9, 8, 7, 6, 5, 4, 3, 2, 1)
+
+
+
+
+--------------------------------------------
+
+1 to 5 by 0.5
+
+1.0 to 5.0 by 0.5
+
+
+
+--------------------------------------------
+
+
+scala> 1 to 5 by 0.5
+<console>:12: error: type mismatch;
+ found   : Double(0.5)
+ required: Int
+       1 to 5 by 0.5
+                 ^
+
+scala> 1.0 to 5.0 by 0.5
+res35: scala.collection.immutable.NumericRange[Double] = NumericRange(1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0)
+
+scala> 1 + 0.5
+res36: Double = 1.5
+
+
+
+
+
+--------------------------------------------
+
+scala> 'a' to 'z'
+res37: scala.collection.immutable.NumericRange.Inclusive[Char] = NumericRange(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, r, s, t, u, v, w, x, y, z)
+
+scala> 'a' to 'z' by 1
+res38: scala.collection.immutable.NumericRange[Char] = NumericRange(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, r, s, t, u, v, w, x, y, z)
+
+scala> 'a' to 'z' by 2
+res39: scala.collection.immutable.NumericRange[Char] = NumericRange(a, c, e, g, i, k, m, o, q, s, u, w, y)
+
+
+
+
+
+
+--------------------------------------------
+
+scala> 'a' to 'Z' by 2
+res40: scala.collection.immutable.NumericRange[Char] = NumericRange()
+
+scala> 'Z' to 'a' by 2
+res41: scala.collection.immutable.NumericRange[Char] = NumericRange(Z, \, ^, `)
+
+scala> 'Z' to 'a' by 1
+res42: scala.collection.immutable.NumericRange[Char] = NumericRange(Z, [, \, ], ^, _, `, a)
+
+
+
+
+
+
+--------------------------------------------
+
+scala> 1 to 'a' by 1
+res43: scala.collection.immutable.Range = Range(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97)
+
+scala> 1 to 97 by 1
+res44: scala.collection.immutable.Range = Range(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97)
+
+
+
+
+
+-------------------------------------------
+Syntax of Range:
+--------------------------------------------
+<start_num> (to | until) <end_num> [by <step_num>]
+
+
+
+
+
+--------------------------------------------
+IF, IF-ELSE, IF-ELSEIF, ....
+--------------------------------------------
+
+if(cond) {
+	body
+}
+
+if(cond) {
+	body1
+} else {
+	body2
+}
+
+
+if(cond1) {
+	body1
+} elseif(cond2) {
+	body2
+} elseif(cond3) {
+	body3
+} elseif(cond4) {
+	body4
+} else {
+	body5
+}
+
+------------------------------------------------------------------------------
+
+if(a>b & a>c) {
+print("a is greater")
+} else if (b>a & b>c) {
+print("b is greater")
+} else {
+print("c is greater")
+}
+ 
+
+
+>>> if a>b and a>c:
+...     print("a is greater")
+... elif b>a and b>c:
+...     print("b is greater")
+... else:
+...     print("c is greater")
+... 
+c is greater
+
+------------------------------------------------------------------------
+
+--------------------------------------------
+Syntax of for loop
+--------------------------------------------
+
+for(<identifier>   <-   <list of values / iterator>) {
+	body
+}
+
+
+for(x <- 1 to 10){
+ println(x)
+}
+
+
+for(x <- 1 to 10 by 2){
+ println(x)
+}
+
+
+for(x <- 1 to 10){
+ if(x % 2 == 0)
+  println(x)
+}
+
+--------------------------------------------
+
+scala> for(x <- 1 to 10){
+     |  println(x)
+     | }
+1
+2
+3
+4
+5
+6
+7
+8
+9
+fo10
+
+
+scala> for(x <- 1 to 10 by 2){
+     |  println(x)
+     | }
+1
+3
+5
+7
+9
+
+
+scala> for(x <- 1 to 10){
+     |  if(x % 2 == 0)
+     |   println(x)
+     | }
+2
+4
+6
+8
+10
+
+
+--------------------------------------------
+
+
+for(x <- 1 to 10){
+ if(x % 2 == 0)
+  println(x)
+}
+
+(or)
+
+
+for(x <- 1 to 10){
+ if(x % 2 == 0) println(x)
+}
+
+(or)
+
+
+for(x <- 1 to 10) if(x % 2 == 0) println(x)
+
+(or)
+
+for(x <- 1 to 10 if(x % 2 == 0)) println(x)
+
+
+--------------------------------------------
+
+scala> for(x <- 1 to 10) if(x % 2 == 0) println(x)
+2
+4
+6
+8
+10
+
+scala> for(x <- 1 to 10 if(x % 2 == 0)) println(x)
+2
+4
+6
+8
+10
+
+
+
+
+
+--------------------------------------------
+
+
+val even = for(x <- 1 to 10) if(x % 2 == 0) x
+
+val even = for(x <- 1 to 10) yield { if(x % 2 == 0) x }
+
+val even = for(x <- 1 to 10 if(x % 2 == 0)) yield { x }
+
+--------------------------------------------
+
+scala> val even = for(x <- 1 to 10) if(x % 2 == 0) x
+even: Unit = ()
+
+scala> val even = for(x <- 1 to 10) yield { if(x % 2 == 0) x }
+even: scala.collection.immutable.IndexedSeq[AnyVal] = Vector((), 2, (), 4, (), 6, (), 8, (), 10)
+
+scala> even
+res50: scala.collection.immutable.IndexedSeq[AnyVal] = Vector((), 2, (), 4, (), 6, (), 8, (), 10)
+
+
+
+scala> val even = for(x <- 1 to 10 if(x % 2 == 0)) yield { x }
+even: scala.collection.immutable.IndexedSeq[Int] = Vector(2, 4, 6, 8, 10)
+
+scala> even
+res51: scala.collection.immutable.IndexedSeq[Int] = Vector(2, 4, 6, 8, 10)
+
+
+
+
+
+--------------------------------------------
+
+scala> Array(1)
+res52: Array[Int] = Array(1)
+
+scala> Array(1, 1.6)
+res53: Array[Double] = Array(1.0, 1.6)
+
+scala> Array(1, 1.6, "aa")
+res54: Array[Any] = Array(1, 1.6, aa)
+
+scala> Array(1, 1.6, List("aa"))
+res55: Array[Any] = Array(1, 1.6, List(aa))
+
+
+--------------------------------------------------------------------
+
+>>> for x in range(1,10):
+...     if x % 2 == 0:
+...             print(x)
+...     else:
+...             print("odd numbers are:",x)
+... 
+('odd numbers are:', 1)
+2
+('odd numbers are:', 3)
+4
+('odd numbers are:', 5)
+6
+('odd numbers are:', 7)
+8
+('odd numbers are:', 9)
+
+---------------------------------------------------------------------
+
+
+
+--------------------------------------------
+Functions in Scala
+--------------------------------------------
+1. Anonymus Functions
+2. Named Functions
+3. Curried Functions
+
+
+
+1. Anonymus Functions
+--------------------------------------------
+(a: Int, b: Int, c: Int) => { a + b + c }
+
+if we want to call `anonymus function`, then we need assign to one variable.
+
+val add = (a: Int, b: Int, c: Int) => { a + b + c }
+
+add(1,2,3)
+--------------------------------------------
+
+>>> add = lambda a,b,c: a + b + c
+>>> add
+<function <lambda> at 0x7fc0ebb3b140>
+>>> add(10,20,30)
+60
+
+--------------------------------------------
+
+
+scala> (a: Int, b: Int, c: Int) => { a + b + c }
+res0: (Int, Int, Int) => Int = <function3>
+
+scala> val add = (a: Int, b: Int, c: Int) => { a + b + c }
+add: (Int, Int, Int) => Int = <function3>
+
+scala> add(1,2,3)
+res1: Int = 6
+
+scala> add(1,20,3)
+res2: Int = 24
+
+
+
+
+
+2. Named Functions
+--------------------------------------------
+val add = (a: Int, b: Int, c: Int) => { a + b + c }
+
+def add(a: Int, b: Int, c: Int) = { a + b + c }
+------------------------------------------------------------------------
+>> def add(a,b,c):
+...     return a + b + c
+... 
+>>> 
+>>> add(10,20,30)
+60
+>>> 
+
+add(1,2,3)
+
+-------------------------------------------
+
+scala> def add(a: Int, b: Int, c: Int) = { a + b + c }
+add: (a: Int, b: Int, c: Int)Int
+
+scala> add(1,2,3)
+res3: Int = 6
+
+scala> add(1,2,30)
+res4: Int = 33
+
+scala> add(1,2)
+<console>:13: error: not enough arguments for method add: (a: Int, b: Int, c: Int)Int.
+Unspecified value parameter c.
+       add(1,2)
+          ^
+
+
+
+
+
+3. Curried Functions
+--------------------------------------------
+val add = (a: Int, b: Int, c: Int) => { a + b + c }
+
+def add(a: Int, b: Int, c: Int) = { a + b + c }
+
+def add(a: Int)(b: Int)(c: Int) = { a + b + c }
+
+add(1)(2)(3)
+
+
+
+def add1(a: Int, b: Int, c: Int) = { a + b + c }
+def add2(a: Int)(b: Int, c: Int) = { a + b + c }
+def add3(a: Int, b: Int)(c: Int) = { a + b + c }
+def add4(a: Int)(b: Int)(c: Int) = { a + b + c }
+
+
+
+
+--------------------------------------------
+
+scala> def add1(a: Int, b: Int, c: Int) = { a + b + c }
+add1: (a: Int, b: Int, c: Int)Int
+
+scala> def add2(a: Int)(b: Int, c: Int) = { a + b + c }
+add2: (a: Int)(b: Int, c: Int)Int
+
+scala> def add3(a: Int, b: Int)(c: Int) = { a + b + c }
+add3: (a: Int, b: Int)(c: Int)Int
+
+scala> def add4(a: Int)(b: Int)(c: Int) = { a + b + c }
+add4: (a: Int)(b: Int)(c: Int)Int
+
+
+
+
+
+--------------------------------------------
+
+scala> add1(1,2,3)
+res6: Int = 6
+
+scala> add2(1,2,3)
+<console>:13: error: too many arguments for method add2: (a: Int)(b: Int, c: Int)Int
+       add2(1,2,3)
+           ^
+
+scala> add2(1)(2,3)
+res8: Int = 6
+
+scala> add3(1,2)(3)
+res9: Int = 6
+
+scala> add4(1)(2)(3)
+res10: Int = 6
+
+
+
+
+
+
+--------------------------------------------
+Factorail Functions
+--------------------------------------------
+
+factorial(n) = n * (n-1) * .... * 2 * 1
+
+(or)
+
+factorial(n) = 1 * 2 * .... * (n-1) * n
+
+
+--------------------------------------------
+1. Factorial using for loop
+--------------------------------------------
+def factorial(n: Int) = {
+ var res = 1
+ for(x <- 1 to n)
+  res = res * x
+ res
+}
+
+factorial(2)
+
+--------------------------------------------
+
+
+scala> def factorial(n: Int) = {
+     |  var res = 1
+     |  for(x <- 1 to n)
+     |   res = res * x
+     |  res
+     | }
+factorial: (n: Int)Int
+
+scala> factorial(2)
+res11: Int = 2
+
+scala> factorial(5)
+res12: Int = 120
+
+
+
+
+
+--------------------------------------------
+2. Factorial using recurssive approach
+--------------------------------------------
+def factorial(n: Int) = {
+ if(n == 1) 1
+ else n * factorial(n-1)
+}
+
+scala> def factorial(n: Int) = {
+     |  if(n == 1) 1
+     |  else n * factorial(n-1)
+     | }
+<console>:14: error: recursive method factorial needs result type
+        else n * factorial(n-1)
+                 ^
+
+--------------------------------------------
+def factorial(n: Int): Int = {
+ if(n == 1) 1
+ else n * factorial(n-1)
+}
+
+
+factorial(5)
+
+
+--------------------------------------------
+scala> def factorial(n: Int): Int = {
+     |  if(n == 1) 1
+     |  else n * factorial(n-1)
+     | }
+factorial: (n: Int)Int
+
+scala> factorial(5)
+res13: Int = 120
+
+--------------------------------------------
+
+
+
+def factorial(n: Int): Int = {
+ println(n)
+ if(n == 1) 1
+ else n * factorial(n-1)
+}
+
+
+--------------------------------------------
+
+scala> def factorial(n: Int): Int = {
+     |  println(n)
+     |  if(n == 1) 1
+     |  else n * factorial(n-1)
+     | }
+factorial: (n: Int)Int
+
+scala> factorial(5)
+5
+4
+3
+2
+1
+res14: Int = 120
+
+
+
+
+
+--------------------------------------------
+
+// n to 1 solution
+def factorial(n: Int): Int = {
+ if(n == 1) 1
+ else n * factorial(n-1)
+}
+
+// 1 to n solution
+def factorial(n: Int): Int = {
+ def fact(a: Int, b: Int): Int = {
+  println(a)
+  if(a == b) a
+  else a * fact(a + 1, b)
+ }
+ fact(1,n)
+}
+
+
+--------------------------------------------
+
+scala> def factorial(n: Int): Int = {
+     |  def fact(a: Int, b: Int): Int = {
+     |   if(a == b) a
+     |   else a * fact(a + 1, b)
+     |  }
+     |  fact(1,n)
+     | }
+factorial: (n: Int)Int
+
+scala> factorial(5)
+res15: Int = 120
+
+
+scala> def factorial(n: Int): Int = {
+     |  def fact(a: Int, b: Int): Int = {
+     |   println(a)
+     |   if(a == b) a
+     |   else a * fact(a + 1, b)
+     |  }
+     |  fact(1,n)
+     | }
+factorial: (n: Int)Int
+
+scala> factorial(5)
+1
+2
+3
+4
+5
+res16: Int = 120
+
+
+
+
+
+--------------------------------------------
+String Interpolation
+--------------------------------------------
+
+val name = "kalyan"
+val course = "spark"
+val count = 100
+val percentage = 95.987
+
+val msg1 = "Name is " + name + ", Course is " + course + ", No.of Students " + count + ", percentage " + percentage
+
+val msg2 = "Name is $name, Course is $course, No.of Students $count, Percentage $percentage"
+
+val msg3 = s"Name is $name, Course is $course, No.of Students $count, Percentage $percentage"
+
+val msg4 = s"Name is $name, Course is $course, No.of Students $count, Percentage $percentage%.2f"
+
+val msg5 = f"Name is $name, Course is $course, No.of Students $count, Percentage $percentage%.2f"
+
+val msg6 = s"Name is $name\nCourse is $course\nNo.of Students $count\nPercentage $percentage"
+
+val msg7 = raw"Name is $name\nCourse is $course\nNo.of Students $count\nPercentage $percentage"
+
+--------------------------------------------
+
+scala> val name = "kalyan"
+name: String = kalyan
+
+scala> val course = "spark"
+course: String = spark
+
+scala> val count = 100
+count: Int = 100
+
+scala> val percentage = 95.987
+percentage: Double = 95.987
+
+
+--------------------------------------------
+
+scala> val msg1 = "Name is " + name + ", Course is " + course + ", No.of Students " + count + ", percentage " + percentage
+msg1: String = Name is kalyan, Course is spark, No.of Students 100, percentage 95.987
+
+
+scala> val msg2 = "Name is $name, Course is $course, No.of Students $count, Percentage $percentage"
+msg2: String = Name is $name, Course is $course, No.of Students $count, Percentage $percentage
+
+scala> val msg3 = s"Name is $name, Course is $course, No.of Students $count, Percentage $percentage"
+msg3: String = Name is kalyan, Course is spark, No.of Students 100, Percentage 95.987
+
+scala> val msg4 = s"Name is $name, Course is $course, No.of Students $count, Percentage $percentage%.2f"
+msg4: String = Name is kalyan, Course is spark, No.of Students 100, Percentage 95.987%.2f
+
+scala> val msg5 = f"Name is $name, Course is $course, No.of Students $count, Percentage $percentage%.2f"
+msg5: String = Name is kalyan, Course is spark, No.of Students 100, Percentage 95.99
+
+
+scala> val msg6 = s"Name is $name\nCourse is $course\nNo.of Students $count\nPercentage $percentage"
+msg6: String =
+Name is kalyan
+Course is spark
+No.of Students 100
+Percentage 95.987
+
+scala> val msg7 = raw"Name is $name\nCourse is $course\nNo.of Students $count\nPercentage $percentage"
+msg7: String = Name is kalyan\nCourse is spark\nNo.of Students 100\nPercentage 95.987
+
+
+
+--------------------------------------------
+
+
+--------------------------------------------
+In scala we have 2 types of collections
+
+1. Immutable Collections
+--> Package: scala.collection.immutable
+
+2. Mutable Collections
+--> Package: scala.collection.mutable
+
+
+Conversions
+--------------------------------------------
+1. we can convert `Immutable Collections` into `Mutable Collections`
+
+2. we can convert `Mutable Collections` into `immutable Collections`
+
+3. we can convert `Scala Collections` into `Java Collections`
+
+4. we can convert `Java Collections` into `Scala Collections`
+
+
+--------------------------------------------
+
+scala> scala.collection.immutable.
+::                    LongMap                SortedMap        
+AbstractMap           LongMapEntryIterator   SortedSet        
+BitSet                LongMapIterator        Stack            
+DefaultMap            LongMapKeyIterator     Stream           
+HashMap               LongMapUtils           StreamIterator   
+HashSet               LongMapValueIterator   StreamView       
+IndexedSeq            Map                    StreamViewLike   
+IntMap                MapLike                StringLike       
+IntMapEntryIterator   MapProxy               StringOps        
+IntMapIterator        Nil                    Traversable      
+IntMapKeyIterator     NumericRange           TreeMap          
+IntMapUtils           Page                   TreeSet          
+IntMapValueIterator   PagedSeq               TrieIterator     
+Iterable              Queue                  Vector           
+LinearSeq             Range                  VectorBuilder    
+List                  RedBlackTree           VectorIterator   
+ListMap               Seq                    VectorPointer    
+ListSerializeEnd      Set                    WrappedString    
+ListSet               SetProxy                                
+
+
+
+
+
+
+--------------------------------------------
+
+
+scala> scala.collection.mutable.
+AVLIterator            LinkedListLike              
+AVLTree                ListBuffer                  
+AbstractBuffer         ListMap                     
+AbstractIterable       LongMap                     
+AbstractMap            Map                         
+AbstractSeq            MapBuilder                  
+AbstractSet            MapLike                     
+AnyRefMap              MapProxy                    
+ArrayBuffer            MultiMap                    
+ArrayBuilder           MutableList                 
+ArrayLike              ObservableBuffer            
+ArrayOps               ObservableMap               
+ArraySeq               ObservableSet               
+ArrayStack             OpenHashMap                 
+BitSet                 PriorityQueue               
+Buffer                 PriorityQueueProxy          
+BufferLike             Publisher                   
+BufferProxy            Queue                       
+Builder                QueueProxy                  
+Cloneable              ResizableArray              
+DefaultEntry           RevertibleHistory           
+DefaultMapModel        Seq                         
+DoubleLinkedList       SeqLike                     
+DoubleLinkedListLike   Set                         
+FlatHashTable          SetBuilder                  
+GrowingBuilder         SetLike                     
+HashEntry              SetProxy                    
+HashMap                SortedSet                   
+HashSet                Stack                       
+HashTable              StackProxy                  
+History                StringBuilder               
+ImmutableMapAdaptor    Subscriber                  
+ImmutableSetAdaptor    SynchronizedBuffer          
+IndexedSeq             SynchronizedMap             
+IndexedSeqLike         SynchronizedPriorityQueue   
+IndexedSeqOptimized    SynchronizedQueue           
+IndexedSeqView         SynchronizedSet             
+Iterable               SynchronizedStack           
+LazyBuilder            Traversable                 
+Leaf                   TreeSet                     
+LinearSeq              Undoable                    
+LinkedEntry            UnrolledBuffer              
+LinkedHashMap          WeakHashMap                 
+LinkedHashSet          WrappedArray                
+LinkedList             WrappedArrayBuilder         
+
+
+
+
+
+--------------------------------------------
+
+
+val nums: Array[Int] = Array[Int](1,2,3,4,5,6)
+
+(or)
+
+val nums = Array[Int](1,2,3,4,5,6)
+
+(or)
+
+val nums = Array(1,2,3,4,5,6)
+
+--------------------------------------------
+
+
+val nums: List[Int] = List[Int](1,2,3,4,5,6)
+
+(or)
+
+val nums = List[Int](1,2,3,4,5,6)
+
+(or)
+
+val nums = List(1,2,3,4,5,6)
+
+
+
+
+--------------------------------------------
+
+
+val nums: Set[Int] = Set[Int](1,2,3,4,5,6)
+
+(or)
+
+val nums = Set[Int](1,2,3,4,5,6)
+
+(or)
+
+val nums = Set(1,2,3,4,5,6)
+
+
+
+
+
+
+--------------------------------------------
+
+val nums = Array[Int](1,2,3,4,5,6)
+val nums = List[Int](1,2,3,4,5,6)
+val nums = Set[Int](1,2,3,4,5,6)
+val nums = Seq[Int](1,2,3,4,5,6)
+val nums = Vector[Int](1,2,3,4,5,6)
+val nums = Stream[Int](1,2,3,4,5,6)
+val nums = Stack[Int](1,2,3,4,5,6)
+val nums = Queue[Int](1,2,3,4,5,6)
+
+--------------------------------------------
+Examples on List
+--------------------------------------------
+val nums = List[Int](1,2,3,4,5,6)
+
+(or)
+
+val nums = (1 :: (2 :: (3 :: (4 :: (5 :: (6 :: Nil))))))
+
+(or)
+
+val nums = 1 :: 2 :: 3 :: 4 :: 5 :: 6 :: Nil
+
+--------------------------------------------
+
+scala> val nums = List[Int](1,2,3,4,5,6)
+nums: List[Int] = List(1, 2, 3, 4, 5, 6)
+
+scala> val nums = (1 :: (2 :: (3 :: (4 :: (5 :: (6 :: Nil))))))
+nums: List[Int] = List(1, 2, 3, 4, 5, 6)
+
+scala> val nums = 1 :: 2 :: 3 :: 4 :: 5 :: 6 :: Nil
+nums: List[Int] = List(1, 2, 3, 4, 5, 6)
+
+
+--------------------------------------------
+
+scala> val nums = 1 :: 2 :: 3 :: 4 :: 5 :: 6
+<console>:11: error: value :: is not a member of Int
+       val nums = 1 :: 2 :: 3 :: 4 :: 5 :: 6
+                                        ^
+
+scala> val nums = 1 :: 2 :: 3 :: 4 :: 5 :: Nil
+nums: List[Int] = List(1, 2, 3, 4, 5)
+
+--------------------------------------------
+
+
+var nums = List(3,4,5)
+
+nums = 2 +: nums
+
+nums = nums :+ 6
+
+nums = 1 +: nums :+ 7
+
+--------------------------------------------
+
+scala> var nums = List(3,4,5)
+nums: List[Int] = List(3, 4, 5)
+
+scala> nums = 2 +: nums
+nums: List[Int] = List(2, 3, 4, 5)
+
+scala> nums = nums :+ 6
+nums: List[Int] = List(2, 3, 4, 5, 6)
+
+scala> nums = 1 +: nums :+ 7
+nums: List[Int] = List(1, 2, 3, 4, 5, 6, 7)
+
+
+
+--------------------------------------------
+
+val l1 = List(1,2,3)
+val l2 = List(4,5,6)
+
+val l31 = l1 +: l2
+val l32 = l1 :+ l2
+val l33 = l1 :: l2
+val l34 = l1 ::: l2
+
+--------------------------------------------
+
+scala> val l1 = List(1,2,3)
+l1: List[Int] = List(1, 2, 3)
+
+scala> val l2 = List(4,5,6)
+l2: List[Int] = List(4, 5, 6)
+
+scala> val l31 = l1 +: l2
+l31: List[Any] = List(List(1, 2, 3), 4, 5, 6)
+
+scala> val l32 = l1 :+ l2
+l32: List[Any] = List(1, 2, 3, List(4, 5, 6))
+
+scala> val l33 = l1 :: l2
+l33: List[Any] = List(List(1, 2, 3), 4, 5, 6)
+
+scala> val l34 = l1 ::: l2
+l34: List[Int] = List(1, 2, 3, 4, 5, 6)
+
+scala> 
+
+
+
+
+
+--------------------------------------------
+
+val l1 = List(1,2,3,4,5)
+val l2 = List("aaa", "bbb", "ccc", "ddd", "eee")
+
+val t1 = l1.zip(l2)
+
+val m1 = Map(1 -> "aaa", 2 -> "bbb", 3 -> "ccc")
+val m2 = Map(4 -> "ddd", 5 -> "eee")
+
+
+m1 ++ m2
+
+val m3 = m1 ++ m2
+
+--------------------------------------------
+
+
+
+
+scala> val l1 = List(1,2,3,4,5)
+l1: List[Int] = List(1, 2, 3, 4, 5)
+
+scala> val l2 = List("aaa", "bbb", "ccc", "ddd", "eee")
+l2: List[String] = List(aaa, bbb, ccc, ddd, eee)
+
+scala> val m1 = l1.zip(l2)
+m1: List[(Int, String)] = List((1,aaa), (2,bbb), (3,ccc), (4,ddd), (5,eee))
+
+scala> val m1 = Map(1 -> "aaa", 2 -> "bbb", 3 -> "ccc")
+m1: scala.collection.immutable.Map[Int,String] = Map(1 -> aaa, 2 -> bbb, 3 -> ccc)
+
+scala> val m2 = Map(4 -> "ddd", 5 -> "eee")
+m2: scala.collection.immutable.Map[Int,String] = Map(4 -> ddd, 5 -> eee)
+
+
+
+
+--------------------------------------------
+
+scala> m1 :: m2
+<console>:14: error: value :: is not a member of scala.collection.immutable.Map[Int,String]
+       m1 :: m2
+          ^
+
+scala> m1 ++ m2
+res19: scala.collection.immutable.Map[Int,String] = Map(5 -> eee, 1 -> aaa, 2 -> bbb, 3 -> ccc, 4 -> ddd)
+
+
+
+
+--------------------------------------------
+
+scala> val m3 = m1 ++ m2
+m3: scala.collection.immutable.Map[Int,String] = Map(5 -> eee, 1 -> aaa, 2 -> bbb, 3 -> ccc, 4 -> ddd)
+
+scala> m3 - (1)
+res20: scala.collection.immutable.Map[Int,String] = Map(5 -> eee, 2 -> bbb, 3 -> ccc, 4 -> ddd)
+
+scala> m3
+res21: scala.collection.immutable.Map[Int,String] = Map(5 -> eee, 1 -> aaa, 2 -> bbb, 3 -> ccc, 4 -> ddd)
+
+scala> m3 - (1,2)
+res22: scala.collection.immutable.Map[Int,String] = Map(5 -> eee, 3 -> ccc, 4 -> ddd)
+
+scala> m3
+res23: scala.collection.immutable.Map[Int,String] = Map(5 -> eee, 1 -> aaa, 2 -> bbb, 3 -> ccc, 4 -> ddd)
+
+scala> m3 + (6 -> "fff")
+res24: scala.collection.immutable.Map[Int,String] = Map(5 -> eee, 1 -> aaa, 6 -> fff, 2 -> bbb, 3 -> ccc, 4 -> ddd)
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+--------------------------------------------
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,809 @@
++
+
+
+ 
+----------------------------------------
+
+NOTE:
+----------
+In a `Distributed File System`, if we want to do `Distributed Parallel Processing` then your `Operator` need to follows 2 laws
+
+1. Associative Law
+
+( a op1 b ) op2 c =  a op1 ( b op2 c)
+
+2. Commutative Law
+
+a op1 b = b op1 a
+
+
+where op1, op2 are operators like +, *, -, %, /,....
+
+
+----------------------------------------
+Tuples in Scala
+----------------------------------------
+
+val t = (1, "kalyan", true)
+
+t._1
+
+t._2
+
+t._3
+
+Note: tuple index starts from 1
+
+
+----------------------------------------
+
+
+scala> val t = (1, "kalyan", true)
+t: (Int, String, Boolean) = (1,kalyan,true)
+
+scala> t
+res0: (Int, String, Boolean) = (1,kalyan,true)
+
+scala> t._1
+res1: Int = 1
+
+scala> t._2
+res2: String = kalyan
+
+scala> t._3
+res3: Boolean = true
+
+scala> t._4
+<console>:26: error: value _4 is not a member of (Int, String, Boolean)
+       t._4
+         ^
+
+scala> t
+res5: (Int, String, Boolean) = (1,kalyan,true)
+
+scala> t._1 = 100
+<console>:25: error: reassignment to val
+       t._1 = 100
+            ^
+
+
+
+
+----------------------------------------
+
+var t = (1, "kalyan", true)
+
+t._1 = 100
+
+
+val id = t._1
+val name = t._2
+val status = t._3
+
+(or)
+
+var (id, name, status) = (1, "kalyan", true)
+
+
+
+----------------------------------------
+
+
+scala> var t = (1, "kalyan", true)
+t: (Int, String, Boolean) = (1,kalyan,true)
+
+scala> t._1 = 100
+<console>:25: error: reassignment to val
+       t._1 = 100
+            ^
+
+scala> val id = t._1
+id: Int = 1
+
+scala> val name = t._2
+name: String = kalyan
+
+scala> val status = t._3
+status: Boolean = true
+
+scala> id
+res6: Int = 1
+
+scala> name
+res7: String = kalyan
+
+scala> status
+res8: Boolean = true
+
+scala> 
+
+
+
+----------------------------------------
+
+
+scala> var (id, name, status) = (1, "kalyan", true)
+id: Int = 1
+name: String = kalyan
+status: Boolean = true
+
+scala> id = 1
+id: Int = 1
+
+scala> id = 100
+id: Int = 100
+
+scala> id
+res9: Int = 100
+
+
+
+----------------------------------------
+
+----------------------------------------
+Average the list of values in RDD using `aggregate`
+----------------------------------------
+val intialVal: Unit = 
+def seqOp(Unit, Int) : Unit = {}
+def combOp(Unit, Unit) : Unit = {}
+
+rdd.aggregate(intialVal)(seqOp, combOp)
+
+
+----------------------------------------
+Solution for Average
+----------------------------------------
+val rdd = sc.parallelize(List(1,2,3,4,5,6), 2)
+
+(or)
+
+val rdd = sc.makeRDD(1 to 6, 2)
+
+val intialVal: (Int, Int) = (0,0)
+def seqOp(res: (Int, Int), data: Int) : (Int, Int) = { (res._1 + data, res._2 + 1) }
+def combOp(res1: (Int, Int), res2: (Int, Int)) : (Int, Int) = {(res1._1 + res2._1, res1._2 + res2._2)}
+
+val result = rdd.aggregate(intialVal)(seqOp, combOp)
+
+val average = result._1 / result._2.toDouble
+
+----------------------------------------
+-------------------------------------------------------------------------------
+seqOp = (lambda x, y: (x[0] + y, x[1] + 1))
+combOp = (lambda x, y: (x[0] + y[0], x[1] + y[1]))
+sc.parallelize([1, 2, 3, 4]).aggregate((0, 0), seqOp, combOp)
+    (10, 4)
+sc.parallelize([]).aggregate((0, 0), seqOp, combOp)
+    (0, 0)
+
+-------------------------------------------------------------------------------------
+
+scala> val rdd = sc.makeRDD(1 to 6, 2)
+rdd: org.apache.spark.rdd.RDD[Int] = ParallelCollectionRDD[0] at makeRDD at <console>:24
+
+scala> val intialVal: (Int, Int) = (0,0)
+intialVal: (Int, Int) = (0,0)
+
+scala> def seqOp(res: (Int, Int), data: Int) : (Int, Int) = { (res._1 + data, res._2 + 1) }
+seqOp: (res: (Int, Int), data: Int)(Int, Int)
+
+scala> def combOp(res1: (Int, Int), res2: (Int, Int)) : (Int, Int) = {(res1._1 + res2._1, res1._2 + res2._2)}
+combOp: (res1: (Int, Int), res2: (Int, Int))(Int, Int)
+
+scala> rdd.aggregate(intialVal)(seqOp, combOp)
+res10: (Int, Int) = (21,6)                                                      
+
+scala> val result = rdd.aggregate(intialVal)(seqOp, combOp)
+result: (Int, Int) = (21,6)
+
+scala> val average = result._1 / result._2
+average: Int = 3
+
+scala> val average = result._1 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/ result._2.toDouble
+average: Double = 3.5
+
+----------------------------------------
+
+
+
+
+
+----------------------------------------
+
+val rdd1 = sc.makeRDD(1 to 6, 2)
+
+
+
+----------------------------------------
+
+scala> val rdd1 = sc.makeRDD(1 to 6, 2)
+rdd1: org.apache.spark.rdd.RDD[Int] = ParallelCollectionRDD[1] at makeRDD at <console>:24
+
+scala> rdd1.collect()
+res11: Array[Int] = Array(1, 2, 3, 4, 5, 6)
+
+scala> rdd1.glom().collect()
+res12: Array[Array[Int]] = Array(Array(1, 2, 3), Array(4, 5, 6))
+
+
+
+
+
+----------------------------------------
+
+scala> rdd1.canEqual(rdd1)
+res13: Boolean = false
+
+scala> val list = List(1,2,3,4,5,6)
+list: List[Int] = List(1, 2, 3, 4, 5, 6)
+
+scala> list.canEqual(list)
+res14: Boolean = true
+
+
+
+
+----------------------------------------
+
+scala> rdd1.cartesian(rdd1)
+res15: org.apache.spark.rdd.RDD[(Int, Int)] = CartesianRDD[3] at cartesian at <console>:27
+
+scala> rdd1.cartesian(rdd1).collect()
+res16: Array[(Int, Int)] = Array((1,1), (1,2), (1,3), (2,1), (2,2), (2,3), (3,1), (3,2), (3,3), (1,4), (1,5), (1,6), (2,4), (2,5), (2,6), (3,4), (3,5), (3,6), (4,1), (4,2), (4,3), (5,1), (5,2), (5,3), (6,1), (6,2), (6,3), (4,4), (4,5), (4,6), (5,4), (5,5), (5,6), (6,4), (6,5), (6,6))
+
+scala> rdd1.cartesian(rdd1).count()
+res17: Long = 36
+
+
+
+
+
+----------------------------------------
+What is the difference between `coalesce` and `repartition` ?
+----------------------------------------
+val rdd1 = sc.makeRDD(1 to 6, 2)
+
+rdd1.getNumPartitions
+
+rdd1.coalesce(3)
+
+rdd1.coalesce(3).getNumPartitions
+
+rdd1.coalesce(1).getNumPartitions
+
+----------------------------------------
+
+scala> rdd1.getNumPartitions
+res18: Int = 2
+
+scala> rdd1.coalesce(3)
+res19: org.apache.spark.rdd.RDD[Int] = CoalescedRDD[6] at coalesce at <console>:27
+
+scala> rdd1.coalesce(3).getNumPartitions
+res20: Int = 2
+
+scala> rdd1.coalesce(1).getNumPartitions
+res21: Int = 1
+
+
+
+
+
+----------------------------------------
+
+val rdd1 = sc.makeRDD(1 to 6, 4)
+
+rdd1.getNumPartitions
+
+rdd1.coalesce(5).getNumPartitions
+
+rdd1.coalesce(3).getNumPartitions
+
+
+rdd1.glom().collect()
+
+rdd1.coalesce(5).glom().collect()
+
+rdd1.coalesce(3).glom().collect()
+
+
+----------------------------------------
+
+scala> val rdd1 = sc.makeRDD(1 to 6, 4)
+rdd1: org.apache.spark.rdd.RDD[Int] = ParallelCollectionRDD[9] at makeRDD at <console>:24
+
+scala> rdd1.getNumPartitions
+res22: Int = 4
+
+scala> rdd1.coalesce(5).getNumPartitions
+res23: Int = 4
+
+scala> rdd1.coalesce(3).getNumPartitions
+res24: Int = 3
+
+
+
+
+----------------------------------------
+
+scala> rdd1.glom().collect()
+res27: Array[Array[Int]] = Array(Array(1), Array(2, 3), Array(4), Array(5, 6))
+
+scala> rdd1.coalesce(5).glom().collect()
+res28: Array[Array[Int]] = Array(Array(1), Array(2, 3), Array(4), Array(5, 6))
+
+scala> rdd1.coalesce(3).glom().collect()
+res29: Array[Array[Int]] = Array(Array(1), Array(2, 3), Array(4, 5, 6))
+
+scala> rdd1.coalesce(2).glom().collect()
+res30: Array[Array[Int]] = Array(Array(1, 2, 3), Array(4, 5, 6))
+
+
+
+
+----------------------------------------
+
+----------------------------------------
+
+val rdd1 = sc.makeRDD(1 to 6, 4)
+
+rdd1.getNumPartitions
+
+rdd1.repartition(5).getNumPartitions
+
+rdd1.repartition(3).getNumPartitions
+
+
+rdd1.glom().collect()
+
+rdd1.repartition(3).glom().collect()
+
+rdd1.repartition(2).glom().collect()
+
+
+----------------------------------------
+
+scala> val rdd1 = sc.makeRDD(1 to 6, 4)
+rdd1: org.apache.spark.rdd.RDD[Int] = ParallelCollectionRDD[21] at makeRDD at <console>:24
+
+scala> rdd1.getNumPartitions
+res31: Int = 4
+
+scala> rdd1.repartition(5).getNumPartitions
+res32: Int = 5
+
+scala> rdd1.repartition(3).getNumPartitions
+res33: Int = 3
+
+scala> rdd1.repartition(2).getNumPartitions
+res34: Int = 2
+
+
+
+
+----------------------------------------
+
+scala> rdd1.glom().collect()
+res35: Array[Array[Int]] = Array(Array(1), Array(2, 3), Array(4), Array(5, 6))
+
+scala> rdd1.repartition(3).glom().collect()
+res36: Array[Array[Int]] = Array(Array(5), Array(1, 2, 6), Array(3, 4))
+
+scala> rdd1.repartition(2).glom().collect()
+res37: Array[Array[Int]] = Array(Array(1, 2, 4, 5), Array(3, 6))
+
+scala> rdd1.repartition(5).glom().collect()
+res38: Array[Array[Int]] = Array(Array(5), Array(1, 2, 6), Array(3), Array(), Array(4))
+
+scala> rdd1.repartition(6).glom().collect()
+res39: Array[Array[Int]] = Array(Array(), Array(1), Array(), Array(5), Array(2, 6), Array(3, 4))
+
+scala> 
+
+
+
+
+----------------------------------------
+
+NOTE:
+----------------
+1. In `coalesce` bydefault `shuffle is false`
+
+2. In `repartition` bydefault `shuffle is true`
+
+3. We need to avoid as much as `shuffle in production`, reason it will de-grade the `performance`, beacuase of `network calls over the nodes`
+
+----------------------------------------
+
+rdd1.coalesce(3)
+
+is equal to 
+
+rdd1.coalesce(3, false)
+
+
+rdd1.repartition(3)
+
+is equal to 
+
+rdd1.coalesce(3, true)
+
+
+
+----------------------------------------
+
+rdd1.coalesce(3).glom().collect()
+rdd1.coalesce(3, false).glom().collect()
+rdd1.repartition(3).glom().collect()
+rdd1.coalesce(3, true).glom().collect()
+
+
+
+----------------------------------------
+What is the purpose of `collect` ?
+----------------------------------------
+1. `collect` will `collect` the data from `all the partitions` one by one and display one by one.
+
+2. use collect only for `small data`
+
+3. if data is large it will end up with `Out of memory issue`
+
+4. don't use collect in `production code`, use alternatives like `saveAsTextFile, ...`
+
+
+----------------------------------------
+
+scala> rdd1.collect()
+res50: Array[Int] = Array(1, 2, 3, 4, 5, 6)
+
+scala> rdd1.collectAsync()
+res51: org.apache.spark.FutureAction[Seq[Int]] = org.apache.spark.SimpleFutureAction@e28581
+
+scala> rdd1.collectAsync().get
+res52: Seq[Int] = WrappedArray(1, 2, 3, 4, 5, 6)
+
+
+----------------------------------------
+
+
+scala> rdd1.context
+res53: org.apache.spark.SparkContext = org.apache.spark.SparkContext@4ec6a6c
+
+scala> rdd1.sparkContext
+res54: org.apache.spark.SparkContext = org.apache.spark.SparkContext@4ec6a6c
+
+
+
+----------------------------------------
+
+scala> rdd1.countApprox(1)
+res58: org.apache.spark.partial.PartialResult[org.apache.spark.partial.BoundedDouble] = (partial: [0.000, Infinity])
+
+scala> rdd1.countApprox(10)
+res59: org.apache.spark.partial.PartialResult[org.apache.spark.partial.BoundedDouble] = (final: [6.000, 6.000])
+
+scala> rdd1.countApprox(100)
+res60: org.apache.spark.partial.PartialResult[org.apache.spark.partial.BoundedDouble] = (final: [6.000, 6.000])
+
+
+
+
+
+----------------------------------------
+
+val rdd2 = sc.makeRDD(1 to 100000, 2)
+rdd2.countApprox(1)
+rdd2.countApprox(10)
+rdd2.countApprox(100)
+
+----------------------------------------
+
+
+
+scala> rdd1.collect()
+res87: Array[Int] = Array(1, 2, 3, 4, 5, 6)
+
+scala> rdd1.countByValue()
+res88: scala.collection.Map[Int,Long] = Map(5 -> 1, 1 -> 1, 6 -> 1, 2 -> 1, 3 -> 1, 4 -> 1)
+
+
+
+----------------------------------------
+
+val rdd2 = sc.parallelize(List(1,2,3,2,3,4,5,2), 2)
+rdd2.countByValue()
+
+----------------------------------------
+
+scala> val rdd2 = sc.parallelize(List(1,2,3,2,3,4,5,2), 2)
+rdd2: org.apache.spark.rdd.RDD[Int] = ParallelCollectionRDD[73] at parallelize at <console>:24
+
+scala> rdd2.countByValue()
+res89: scala.collection.Map[Int,Long] = Map(5 -> 1, 1 -> 1, 2 -> 3, 3 -> 2, 4 -> 1)
+
+----------------------------------------
+
+scala> rdd1.dependencies
+res90: Seq[org.apache.spark.Dependency[_]] = List()
+
+
+
+
+----------------------------------------
+scala> rdd2.collect()
+res91: Array[Int] = Array(1, 2, 3, 2, 3, 4, 5, 2)
+
+scala> rdd2.distinct()
+res92: org.apache.spark.rdd.RDD[Int] = MapPartitionsRDD[79] at distinct at <console>:27
+
+scala> rdd2.distinct().collect()
+res93: Array[Int] = Array(4, 2, 1, 3, 5)
+
+
+
+
+
+
+----------------------------------------
+
+
+scala> rdd1.filter()
+<console>:27: error: not enough arguments for method filter: (f: Int => Boolean)org.apache.spark.rdd.RDD[Int].
+Unspecified value parameter f.
+       rdd1.filter()
+                  ^
+
+
+
+----------------------------------------
+
+
+rdd1.filter((x: Int) => {x % 2 == 0})
+
+(or)
+
+rdd1.filter((x: Int) => x % 2 == 0)
+
+(or)
+
+rdd1.filter(x => x % 2 == 0)
+
+(or)
+
+rdd1.filter(_ % 2 == 0)
+
+
+----------------------------------------
+
+scala> rdd1.filter((x: Int) => {x % 2 == 0})
+res95: org.apache.spark.rdd.RDD[Int] = MapPartitionsRDD[83] at filter at <console>:27
+
+scala> rdd1.filter((x: Int) => {x % 2 == 0}).collect()
+res96: Array[Int] = Array(2, 4, 6)
+
+scala> rdd1.filter((x: Int) => x % 2 == 0).collect()
+res97: Array[Int] = Array(2, 4, 6)
+
+scala> rdd1.filter(x => x % 2 == 0).collect()
+res98: Array[Int] = Array(2, 4, 6)
+
+scala> rdd1.filter(_ % 2 == 0).collect()
+res99: Array[Int] = Array(2, 4, 6)
+
+
+
+
+----------------------------------------
+
+scala> rdd1.first
+res100: Int = 1
+
+
+
+
+
+----------------------------------------
+What is the difference between `map & flatMap`
+----------------------------------------
+
+val lines = List("I am going", "to blr", "I am learning", "spark course")
+val rdd2 = sc.parallelize(lines, 2)
+
+rdd2.map(line => line.split(" "))
+
+rdd2.flatMap(line => line.split(" "))
+
+
+----------------------------------------
+
+scala> val lines = List("I am going", "to hyd", "I am learning", "spark course") 
+lines: List[String] = List(I am going, to hyd, I am learning, spark course)
+
+scala> val rdd2 = sc.parallelize(lines, 2)
+rdd2: org.apache.spark.rdd.RDD[String] = ParallelCollectionRDD[88] at parallelize at <console>:26
+
+scala> rdd2.collect()
+res101: Array[String] = Array(I am going, to hyd, I am learning, spark course)
+
+scala> rdd2.collect().foreach(println)
+I am going                                                                      
+to hyd
+I am learning
+spark course
+
+
+
+
+----------------------------------------
+
+
+scala> rdd2.map(line => line.split(" "))
+res103: org.apache.spark.rdd.RDD[Array[String]] = MapPartitionsRDD[89] at map at <console>:29
+
+scala> rdd2.map(line => line.split(" ")).collect()
+res104: Array[Array[String]] = Array(Array(I, am, going), Array(to, hyd), Array(I, am, learning), Array(spark, course))
+
+scala> rdd2.flatMap(line => line.split(" "))
+res105: org.apache.spark.rdd.RDD[String] = MapPartitionsRDD[91] at flatMap at <console>:29
+
+scala> rdd2.flatMap(line => line.split(" ")).collect()
+res106: Array[String] = Array(I, am, going, to, hyd, I, am, learning, spark, course)
+
+scala> rdd2.flatMap(line => line.split(" ")).countByValue()
+res107: scala.collection.Map[String,Long] = Map(course -> 1, am -> 2, going -> 1, I -> 2, hyd -> 1, to -> 1, spark -> 1, learning -> 1)
+
+scala> 
+
+
+
+----------------------------------------
+
+
+map --> one to {one or zero}
+
+flatMap --> one to {many or zero}
+
+----------------------------------------
+failure example:
+------------------------
+Note: output of `flatMap` operation should be list of values only
+
+
+rdd1.map(x => x).collect()
+
+rdd1.flatMap(x => x).collect()
+
+----------------------------------------
+
+scala> rdd1.map(x => x).collect()
+res108: Array[Int] = Array(1, 2, 3, 4, 5, 6)
+
+scala> rdd1.flatMap(x => x).collect()
+<console>:27: error: type mismatch;
+ found   : Int
+ required: TraversableOnce[?]
+       rdd1.flatMap(x => x).collect()
+                         ^
+
+scala> rdd1.flatMap(x => List(x)).collect()
+res110: Array[Int] = Array(1, 2, 3, 4, 5, 6)
+
+scala> rdd1.flatMap(x => List(x, x + 1)).collect()
+res111: Array[Int] = Array(1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7)
+
+scala> 
+
+
+
+----------------------------------------
+What is the relation between `aggregate`, `fold`, `reduce`
+----------------------------------------
+
+rdd1.aggregate(initialVal)(seqOp, combOp)
+
+rdd1.fold(initialVal)(op)
+
+rdd1.reduce(op)
+
+----------------------------------------
+
+
+rdd1.aggregate(initialVal)(op, op)
+
+is equal to 
+
+rdd1.fold(initialVal)(op)
+
+is equal to 
+
+rdd1.reduce(op)
+
+
+----------------------------------------
+
+
+rdd1.aggregate(0)(_ + _, _ + _)
+
+(or)
+
+rdd1.fold(0)(_ + _)
+
+(or)
+
+rdd1.reduce(_ + _)
+
+----------------------------------------
+
+scala> rdd1.aggregate(0)(_ + _, _ + _)
+res112: Int = 21
+
+scala> rdd1.fold(0)(_ + _)
+res113: Int = 21
+
+scala> rdd1.reduce(_ + _)
+res114: Int = 21
+
+
+
+
+
+----------------------------------------
+
+rdd1.aggregate(0)(_ + _, _ * _)
+
+rdd1.fold(1)(_ + _)
+
+rdd1.reduce(_ + _)
+
+----------------------------------------
+
+scala> rdd1.aggregate(0)(_ + _, _ * _)
+res115: Int = 0
+
+scala> rdd1.fold(1)(_ + _)
+res116: Int = 26
+
+scala> rdd1.reduce(_ + _)
+res117: Int = 21
+
+
+
+
+
+----------------------------------------
+
+
